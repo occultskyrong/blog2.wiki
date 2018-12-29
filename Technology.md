@@ -401,18 +401,7 @@ mysql> FLUSH PRIVILEGES;
 
 #### 7.3.1. Modules
 
-| Classification | Subclass       | Modules                 | GitHub                                   | Desc                                                                                         |
-| -------------- | -------------- | ----------------------- | ---------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `DataBases`    |
-|                | `MongoDB`      | `Automattic/mongoose`   | https://github.com/Automattic/mongoose   | MongoDB object modeling designed to work in an asynchronous environment.                     |
-|                | `Redis`        | `NodeRedis/node_redis`  | https://github.com/NodeRedis/node_redis  | redis client for node                                                                        |
-| `Logger`       |
-|                |                | `winstonjs/winston`     | https://github.com/winstonjs/winston     | A logger for just about everything.                                                          |
-| `Test`         |
-|                | `Unit Test`    | `facebook/jest`         | https://github.com/facebook/jest         | Delightful JavaScript Testing.                                                               |
-|                | `Benchmarks`   | `bestiejs/benchmark.js` | https://github.com/bestiejs/benchmark.js | A benchmarking library. As used on jsPerf.com                                                |
-| `Crawler`      |
-|                | `Dom Analysis` | `cheeriojs/cheerio`     | https://github.com/cheeriojs/cheerio     | Fast, flexible, and lean implementation of core jQuery designed specifically for the server. |
+> See [./NodeModules.md](./NodeModules.md)
 
 #### 7.3.2. 生产问题
 
