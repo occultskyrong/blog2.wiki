@@ -57,6 +57,7 @@
 - [7. 开发语言](#7-开发语言)
     - [7.1. Java](#71-java)
     - [7.2. JavaScript](#72-javascript)
+        - [7.2.1. 你所知道的JavaScript](#721-你所知道的javascript)
     - [7.3. NodeJS](#73-nodejs)
         - [7.3.1. Modules](#731-modules)
         - [7.3.2. 生产问题](#732-生产问题)
@@ -396,6 +397,36 @@ mysql> FLUSH PRIVILEGES;
 ### 7.1. Java
 
 ### 7.2. JavaScript
+
+#### 7.2.1. 你所知道的JavaScript
+
+- sort
+
+> [Array.prototype.sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)
+>
+> arr.sort([compareFunction])
+>
+> - If compareFunction is not supplied, all non-undefined array elements are sorted by converting them to strings and comparing strings in UTF-16 code units order.
+> - For example, "banana" comes before "cherry".
+> - In a numeric sort, 9 comes before 80, but because numbers are converted to strings, "80" comes before "9" in Unicode order. 
+> - All undefined elements are sorted to the end of the array.
+
+`compareFunction`的返回值限定为1、-1、0
+
+```JavaScript
+function compare(a, b) {
+  if (a is less than b by some ordering criterion) {
+    return -1;
+  }
+  if (a is greater than b by the ordering criterion) {
+    return 1;
+  }
+  // a must be equal to b
+  return 0;
+}
+```
+
+`String` 型的排序使用`localeCompare`
 
 ### 7.3. NodeJS
 
