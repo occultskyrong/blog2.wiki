@@ -10,5 +10,5 @@
 
 ---
 
-[Technology]: ./Technology.md
-[NodeModules]: ./NodeModules.md
+[Technology]: ./Technology
+[NodeModules]: ./NodeModules
