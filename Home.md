@@ -12,5 +12,5 @@
 ---
 
 [Technology]: ./Technology
-[NodeModules]: ./NodeModules
+[GitRepository]: ./GitRepository
 [ElasticStack]: ./ElasticStack
