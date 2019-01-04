@@ -1,25 +1,190 @@
 # Elastic Stack 相关技术
 
-## 1. 目录
+# 目录
 
 <!-- TOC depthFrom:2 -->
 
-- [1. 目录](#1-目录)
-- [2. 几点说明](#2-几点说明)
-    - [2.1. 引用&参考](#21-引用参考)
-- [3. ElasticSearch](#3-elasticsearch)
-    - [3.1. 集群部署](#31-集群部署)
+- [1. 概述](#1-概述)
+    - [1.1. 认知](#11-认知)
+    - [1.2. 特性](#12-特性)
+- [2. `ElasticSearch`](#2-elasticsearch)
+    - [2.1. 集群](#21-集群)
+        - [2.1.1. 集群与节点（cluster）](#211-集群与节点cluster)
+        - [2.1.2. 客户端](#212-客户端)
+        - [2.1.3. cat](#213-cat)
+    - [2.2. 数据结构](#22-数据结构)
+        - [2.2.1. Index](#221-index)
+            - [2.2.1.1. 原理](#2211-原理)
+            - [2.2.1.2. type](#2212-type)
+            - [2.2.1.3. alias](#2213-alias)
+            - [2.2.1.4. mapping](#2214-mapping)
+            - [2.2.1.5. setting](#2215-setting)
+    - [2.3. 数据查询与聚合](#23-数据查询与聚合)
+        - [2.3.1. Search](#231-search)
+            - [2.3.1.1. score](#2311-score)
+            - [2.3.1.2. match与term](#2312-match与term)
+            - [2.3.1.3. from+size](#2313-fromsize)
+            - [2.3.1.4. Highlighting](#2314-highlighting)
+        - [2.3.2. Query](#232-query)
+            - [2.3.2.1. scroll query](#2321-scroll-query)
+            - [2.3.2.2. geo queries](#2322-geo-queries)
+        - [2.3.3. Suggesters](#233-suggesters)
+        - [2.3.4. Aggregates](#234-aggregates)
+    - [2.4. 解决方案](#24-解决方案)
+- [3. 参考文献](#3-参考文献)
 
 <!-- /TOC -->
 
-## 2. 几点说明
+## 1. 概述
 
-- 基于 `ElasticStack 6.1` 版本
-- 本文基于以下文章或分享
-- ！注意1：以下文章基于的ELasticSearch版本可能低于当前最新版本
-- ！注意2：其中引用链接失效的，使用 `google` 搜索关键词即可
+### 1.1. 认知
 
-### 2.1. 引用&参考
+`Elastic Stack` 主要包括 `ElasticSearch`、`Logstash`、`Kibana`、`Beats`等产品。具体的产品矩阵，见[Products][] 。
+
+主要围绕`ElasticSearch`（以下简称`ES`），说明工作原理和使用方法。其他产品，有应用则说明，无则不再赘述。
+
+官方对于`ElasticSearch`的说明如下（[Products » Elasticsearch][]）:
+
+> Elasticsearch is a distributed, RESTful search and analytics engine capable of solving a growing number of use cases.
+> As the heart of the Elastic Stack, it centrally stores your data so you can discover the expected and uncover the unexpected.
+
+Elasticsearch是一个分布式RESTful搜索和分析引擎，能够解决越来越多的用例。
+作为Elastic Stack的核心，它集中存储您的数据，以便您可以发现预期并发现意外情况。
+
+**我的认知**
+
+`ElasticSearch`是一个 `分布式` 、`非关系型` 、 `支持RestFul` 、 `近实时` 、 `耗时在ms级` 、`Json结构` 的 `文档级` `全文搜索引擎`。
+
+支持但不限于：
+
+- 数据存储
+- 全文检索
+- 数据查询
+- 数据聚合
+- LBS查询
+
+### 1.2. 特性
+
+`ElasticSearch`异于其他`DB`的特征，难以评价、分辨这些特征是优点、亦或是缺点。
+
+- 版本
+
+## 2. `ElasticSearch`
+
+### 2.1. 集群
+
+> [基础概念][Basic Concepts]
+
+#### 2.1.1. 集群与节点（cluster）
+
+- 集群安装与配置
+    - [集群安装说明][]
+    - 集群发现与治理
+    - 集群内通信端口
+    - 集群对外通信端口
+    - 资源分配（内存分配、JVM版本）
+    - 版本升级
+    - `x-pack` 授权与安装
+- 节点类型与数量
+    - [Elasticsearch Reference [6.1] » Modules » Node][Node]
+    - *master脑裂*
+    - [Elasticsearch集群的脑裂问题](http://blog.csdn.net/cnweike/article/details/39083089)
+    - [关于Elasticsearch集群脑裂brain-split的预防与解决](http://blog.csdn.net/wuyzhen_csdn/article/details/73744233)
+    - master 功能与资源配置
+- date数据容灾
+    - master 节点数量、节点内存
+    - date 物理机分离，多机部署，使用复制分片
+    - docker部署
+- 复制分片（replicas）数量
+- 分片数量与分页
+- 分布式文档存储
+    - [Elasticsearch: 权威指南 » 基础入门 » 分布式文档存储](https://www.elastic.co/guide/cn/elasticsearch/guide/current/distributed-docs.html) 
+
+#### 2.1.2. 客户端
+
+#### 2.1.3. cat
+
+### 2.2. 数据结构
+
+    - 业务能力
+        - 非关系
+            - 字段冗余
+            - JSON数据格式
+    - 非实时数据（库存、价格）
+        - 数据统计延迟
+
+#### 2.2.1. Index
+
+##### 2.2.1.1. 原理
+
+- 倒排索引
+
+##### 2.2.1.2. type
+
+- [Removal of mapping types][]
+
+##### 2.2.1.3. alias
+
+- routing
+
+##### 2.2.1.4. mapping
+
+- 只增不可删改
+- field type
+    - [字段类型(field type)](https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping-types.html)
+- field fields
+- Analyzers
+- Tokenizers
+    - 中文分词（IK、jieba）
+    - 拼音分词（pinyin）
+
+##### 2.2.1.5. setting
+
+- _source
+- store
+
+### 2.3. 数据查询与聚合
+
+#### 2.3.1. Search
+
+##### 2.3.1.1. score
+
+- [How scoring works in Elasticsearch](https://www.compose.com/articles/how-scoring-works-in-elasticsearch/)
+- tf-idf
+- BM25，[BM25 The Next Generation of Lucene Relevance](http://opensourceconnections.com/blog/2015/10/16/bm25-the-next-generation-of-lucene-relevation/)
+
+##### 2.3.1.2. match与term
+
+- [elasticsearch 查询（match和term）](https://www.cnblogs.com/yjf512/p/4897294.html)
+- [suggest & search](https://github.com/diandainfo/ess_api/blob/master/doc/elasticsearch/search/readme.md#3-suggest)
+
+##### 2.3.1.3. from+size
+
+- [Elasticsearch Reference [6.1] » Search APIs » Request Body Search » From / Size](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-request-from-size.html)
+- `max_result_window`
+
+##### 2.3.1.4. Highlighting
+
+- [Elasticsearch Reference [6.1] » Search APIs » Request Body Search » Highlighting](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-request-highlighting.html)
+
+#### 2.3.2. Query
+
+##### 2.3.2.1. scroll query
+
+##### 2.3.2.2. geo queries
+
+#### 2.3.3. Suggesters
+
+#### 2.3.4. Aggregates
+
+- 解决问题：多维度聚合、top级查询
+- [top级聚合：Elasticsearch Reference [6.1] » Aggregations » Metrics Aggregations » Top Hits Aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-metrics-top-hits-aggregation.html)
+- [sum聚合：Elasticsearch Reference [6.1] » Aggregations » Metrics Aggregations » Sum Aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-metrics-sum-aggregation.html)
+- [子查询、交叉维度聚合：Elasticsearch Reference [6.1] » Aggregations » Bucket Aggregations » Children Aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-children-aggregation.html)
+
+### 2.4. 解决方案
+
+## 3. 参考文献
 
 > [《搜索实现的简单说明》](https://github.com/occultskyrong/blog/blob/master/public/docs/elastic_stack/search.md)
 >
@@ -34,84 +199,17 @@
 > 《Elasticsearch服务器开发(第2版)》(实体书)
 >
 
-## 3. ElasticSearch
-
-### 3.1. 集群部署
-
-> [基础概念][Basic Concepts]
-
-- 集群与节点（cluster）
-    - 集群安装与配置
-        - [集群安装说明][]
-        - 集群发现与治理
-        - 集群内通信端口
-        - 集群对外通信端口
-        - 资源分配（内存分配、JVM版本）
-        - 版本升级
-        - `x-pack` 授权与安装
-    - 节点类型与数量
-        - [Elasticsearch Reference [6.1] » Modules » Node][Node]
-        - *master脑裂*
-        - [Elasticsearch集群的脑裂问题](http://blog.csdn.net/cnweike/article/details/39083089)
-        - [关于Elasticsearch集群脑裂brain-split的预防与解决](http://blog.csdn.net/wuyzhen_csdn/article/details/73744233)
-        - master 功能与资源配置
-    - date数据容灾
-        - master 节点数量、节点内存
-        - date 物理机分离，多机部署，使用复制分片
-        - docker部署
-    - 复制分片（replicas）数量
-    - 分片数量与分页
-    - 分布式文档存储
-        - [Elasticsearch: 权威指南 » 基础入门 » 分布式文档存储](https://www.elastic.co/guide/cn/elasticsearch/guide/current/distributed-docs.html) 
-
-- 数据结构
-    - 业务能力
-        - 非关系
-            - 字段冗余
-            - JSON数据格式
-    - 非实时数据（库存、价格）
-        - 数据统计延迟
-    - 索引(index)、类型(type)、mapping、文档(document)
-        - 倒排索引、字段冗余
-        - alias(别名)、routing(路由)、reindex(重建索引)
-            - 写入别名与路由
-        - mapping 只增不可删改
-        - [type 在6.x只能有1个，7.x删除 ](https://www.elastic.co/guide/en/elasticsearch/reference/6.1/removal-of-types.html)
-        - [字段类型(field type)](https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping-types.html)
-        - 分词器(Analyzers)
-            - 中文分词（IK、jieba）
-            - 拼音分词（pinyin）
-- 数据查询与聚合
-    - `ElasticSearch.js`
-    - search
-        - score机制
-            - [How scoring works in Elasticsearch](https://www.compose.com/articles/how-scoring-works-in-elasticsearch/) 
-            - tf-idf
-            - BM25，[BM25 The Next Generation of Lucene Relevance](http://opensourceconnections.com/blog/2015/10/16/bm25-the-next-generation-of-lucene-relevation/)
-    - match与term
-        - [elasticsearch 查询（match和term）](https://www.cnblogs.com/yjf512/p/4897294.html)
-        - [suggest & search](https://github.com/diandainfo/ess_api/blob/master/doc/elasticsearch/search/readme.md#3-suggest)
-    - 分页查询
-        - [Elasticsearch Reference [6.1] » Search APIs » Request Body Search » From / Size](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-request-from-size.html)
-        - max\_result\_window
-    - Scroll查询
-        - 解决问题：大数据量查询、索引导出
-    - Highlighting
-        - 解决问题：关键词高亮
-        - [Elasticsearch Reference [6.1] » Search APIs » Request Body Search » Highlighting](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-request-highlighting.html)
-    - Suggesters
-        - 解决问题：搜索建议
-        - [Elasticsearch Reference [6.1] » Search APIs » Suggesters » Completion Suggester](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-suggesters-completion.html)
-    - Geo queries
-        - 解决问题：LBS
-        - [基于GEO的距离搜索：Elasticsearch Reference [6.1] » Query DSL » Geo queries » Geo Distance Query](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-geo-distance-query.html)
-    - Aggregation
-        - 解决问题：多维度聚合、top级查询
-        - [top级聚合：Elasticsearch Reference [6.1] » Aggregations » Metrics Aggregations » Top Hits Aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-metrics-top-hits-aggregation.html)
-        - [sum聚合：Elasticsearch Reference [6.1] » Aggregations » Metrics Aggregations » Sum Aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-metrics-sum-aggregation.html)
-        - [子查询、交叉维度聚合：Elasticsearch Reference [6.1] » Aggregations » Bucket Aggregations » Children Aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-children-aggregation.html)
-
 ---
+
+<!-- elastic.co -->
+[Products]: https://www.elastic.co/products
+[Products » Elasticsearch]: https://www.elastic.co/products/elasticsearch
+[Removal of mapping types]: https://www.elastic.co/guide/en/elasticsearch/reference/current/removal-of-types.html
+<!-- elastic.co/guide -->
+
+<!-- GitHub -->
+
+<!-- CSDN -->
 
 [Basic Concepts]:https://www.elastic.co/guide/en/elasticsearch/reference/6.1/_basic_concepts.html
 [集群安装说明]: https://github.com/diandainfo/search_api_server/blob/master/doc/Installation.md#elasticsearch
