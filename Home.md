@@ -3,12 +3,14 @@
 
 ## Menu
 
-| document       | link            | desc |
-| -------------- | --------------- | ---- |
-| Technology.md  | [Technology][]  |      |
-| NodeModules.md | [NodeModules][] |      |
+| document         | link              | desc                  |
+| ---------------- | ----------------- | --------------------- |
+| Technology.md    | [Technology][]    | 技术栈                |
+| GitRepository.md | [GitRepository][] | Git上star比较多的repo |
+| ElasticStack.md  | [ElasticStack][]  | Elastic技术栈整理     |
 
 ---
 
 [Technology]: ./Technology
 [NodeModules]: ./NodeModules
+[ElasticStack]: ./ElasticStack

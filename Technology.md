@@ -36,15 +36,19 @@
     - [5.3. Kafka](#53-kafka)
     - [5.4. 规则引擎](#54-规则引擎)
     - [5.5. 分布式序列号生成](#55-分布式序列号生成)
-    - [5.6. Git](#56-git)
-        - [5.6.1. 常用命令](#561-常用命令)
-        - [5.6.2. 不常用命令](#562-不常用命令)
-        - [5.6.3. `git commit`](#563-git-commit)
-        - [5.6.4. `git rm & git rm --cached`](#564-git-rm--git-rm---cached)
-        - [5.6.5. 分支操作](#565-分支操作)
-        - [5.6.6. 自定义`Git`命令](#566-自定义git命令)
+    - [5.6. 版本管理](#56-版本管理)
+        - [5.6.1. SemVer](#561-semver)
+        - [5.6.2. Git](#562-git)
+            - [5.6.2.1. 常用命令](#5621-常用命令)
+            - [5.6.2.2. 不常用命令](#5622-不常用命令)
+            - [5.6.2.3. `git commit`](#5623-git-commit)
+            - [5.6.2.4. `git rm & git rm --cached`](#5624-git-rm--git-rm---cached)
+            - [5.6.2.5. 分支操作](#5625-分支操作)
+            - [5.6.2.6. 自定义`Git`命令](#5626-自定义git命令)
     - [5.7. Maven](#57-maven)
     - [5.8. NPM](#58-npm)
+        - [5.8.1. `npm outdated`](#581-npm-outdated)
+        - [5.8.2. `npm update`](#582-npm-update)
     - [5.9. Yarn](#59-yarn)
 - [6. 工程化](#6-工程化)
     - [6.1. Docker](#61-docker)
@@ -209,11 +213,21 @@ alias ipget="ipconfig getifaddr en0"
 
 ### 5.5. 分布式序列号生成
 
-### 5.6. Git
+### 5.6. 版本管理
+
+#### 5.6.1. SemVer
+
+Semantic Versioning Specification. 语义版本规范
+
+> [Git打标签与版本控制规范](https://www.cnblogs.com/walls/p/9077958.html)
+>
+> [semver/semver](https://github.com/semver/semver)
+
+#### 5.6.2. Git
 
 > **`COPY FROM`**[Git教程 - By 廖雪峰](https://www.liaoxuefeng.com/wiki/0013739516305929606dd18361248578c67b8067c8c017b000)
 
-#### 5.6.1. 常用命令
+##### 5.6.2.1. 常用命令
 
 ```shell
 
@@ -223,7 +237,7 @@ git status
 git add .
 ```
 
-#### 5.6.2. 不常用命令
+##### 5.6.2.2. 不常用命令
 
 ```shell
 
@@ -233,7 +247,7 @@ git log --pretty=oneline
 git reflog
 ```
 
-#### 5.6.3. `git commit`
+##### 5.6.2.3. `git commit`
 
 > **`COPY FROM`** [git commit 规范指南](https://segmentfault.com/a/1190000009048911)
 
@@ -247,11 +261,11 @@ commitizen init cz-conventional-changelog --save --save-exact
 
 ```
 
-#### 5.6.4. `git rm & git rm --cached`
+##### 5.6.2.4. `git rm & git rm --cached`
 
 > **`COPY FROM`** [git rm与git rm --cached](https://www.cnblogs.com/toward-the-sun/p/6599656.html)
 
-#### 5.6.5. 分支操作
+##### 5.6.2.5. 分支操作
 
 ```shell
 ## 查看分支
@@ -273,7 +287,7 @@ git marge <name>
 git branch -d <name>
 ```
 
-#### 5.6.6. 自定义`Git`命令
+##### 5.6.2.6. 自定义`Git`命令
 
 - 自定义配置
 
@@ -316,6 +330,10 @@ git push
 ### 5.7. Maven
 
 ### 5.8. NPM
+
+#### 5.8.1. `npm outdated`
+
+#### 5.8.2. `npm update`
 
 ### 5.9. Yarn
 
@@ -527,6 +545,8 @@ Model.aggregate([{ $match: { _id: new Object(id) } }]);
 ```
 
 ### 8.3. ElasticSearch
+
+> 见[./ElasticSearch.md](./elasticsearch)
 
 ### 8.4. Spark
 
