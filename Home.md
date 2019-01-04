@@ -1,16 +1,6 @@
 
 # Home
 
-## Menu
+个人博客2.x版本，重新组织项目结构，尝试使用jekyll重写；整合原blog内容。
 
-| document         | link              | desc                  |
-| ---------------- | ----------------- | --------------------- |
-| Technology.md    | [Technology][]    | 技术栈                |
-| GitRepository.md | [GitRepository][] | Git上star比较多的repo |
-| ElasticStack.md  | [ElasticStack][]  | Elastic技术栈整理     |
-
----
-
-[Technology]: ./Technology
-[GitRepository]: ./GitRepository
-[ElasticStack]: ./ElasticStack
+访问地址 http://sky91.cn/blog2
