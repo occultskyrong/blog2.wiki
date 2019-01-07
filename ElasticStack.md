@@ -11,26 +11,34 @@
     - [2.1. 集群](#21-集群)
         - [2.1.1. 集群与节点（cluster）](#211-集群与节点cluster)
         - [2.1.2. 客户端](#212-客户端)
-        - [2.1.3. cat](#213-cat)
-    - [2.2. 数据结构](#22-数据结构)
-        - [2.2.1. Index](#221-index)
-            - [2.2.1.1. 原理](#2211-原理)
-            - [2.2.1.2. type](#2212-type)
-            - [2.2.1.3. alias](#2213-alias)
-            - [2.2.1.4. mapping](#2214-mapping)
-            - [2.2.1.5. setting](#2215-setting)
-    - [2.3. 数据查询与聚合](#23-数据查询与聚合)
-        - [2.3.1. Search](#231-search)
-            - [2.3.1.1. score](#2311-score)
-            - [2.3.1.2. match与term](#2312-match与term)
-            - [2.3.1.3. from+size](#2313-fromsize)
-            - [2.3.1.4. Highlighting](#2314-highlighting)
-        - [2.3.2. Query](#232-query)
-            - [2.3.2.1. scroll query](#2321-scroll-query)
-            - [2.3.2.2. geo queries](#2322-geo-queries)
-        - [2.3.3. Suggesters](#233-suggesters)
-        - [2.3.4. Aggregates](#234-aggregates)
-    - [2.4. 解决方案](#24-解决方案)
+    - [2.2. `API`](#22-api)
+        - [2.2.1. `cat APIs`](#221-cat-apis)
+        - [2.2.2. `Document APIs`](#222-document-apis)
+            - [2.2.2.1. `reindex`](#2221-reindex)
+        - [2.2.3. `Search APIs`](#223-search-apis)
+    - [2.3. 数据结构](#23-数据结构)
+        - [2.3.1. `Index`](#231-index)
+            - [2.3.1.1. 原理](#2311-原理)
+            - [2.3.1.2. `alias`](#2312-alias)
+            - [2.3.1.3. `setting`](#2313-setting)
+        - [2.3.2. `Mapping`](#232-mapping)
+            - [2.3.2.1. `type`](#2321-type)
+            - [2.3.2.2. `Field datatypes`](#2322-field-datatypes)
+        - [2.3.3. `Meta-Fields`](#233-meta-fields)
+        - [2.3.4. `Mapping parameters`](#234-mapping-parameters)
+        - [2.3.5. `Analysis`](#235-analysis)
+    - [2.4. 数据查询与聚合](#24-数据查询与聚合)
+        - [2.4.1. `Search`](#241-search)
+            - [2.4.1.1. `score`](#2411-score)
+            - [2.4.1.2. `match`与`term`](#2412-match与term)
+            - [2.4.1.3. `from`+`size`](#2413-fromsize)
+            - [2.4.1.4. `Highlighting`](#2414-highlighting)
+        - [2.4.2. `Query`](#242-query)
+            - [2.4.2.1. `scroll query`](#2421-scroll-query)
+            - [2.4.2.2. `geo queries`](#2422-geo-queries)
+        - [2.4.3. `Suggesters`](#243-suggesters)
+        - [2.4.4. `Aggregates`](#244-aggregates)
+    - [2.5. 解决方案](#25-解决方案)
 - [3. 参考文献](#3-参考文献)
 
 <!-- /TOC -->
@@ -102,9 +110,46 @@ Elasticsearch是一个分布式RESTful搜索和分析引擎，能够解决越来
 
 #### 2.1.2. 客户端
 
-#### 2.1.3. cat
+### 2.2. `API`
 
-### 2.2. 数据结构
+#### 2.2.1. `cat APIs`
+
+#### 2.2.2. `Document APIs`
+
+##### 2.2.2.1. `reindex`
+
+- 根据源数据中`@timestamp`重建索引到对应时间下；当然，需要事先使用`index template`创建对应模板
+
+```JSON
+{
+    source: { // 源数据索引
+      // host: '', // 源数据地址
+      // username: '', // basic auth账号密码
+      // password: '',
+      index: SourceIndexName,
+      // query: { // 查询条件
+      // },
+      size: 1, // 每次scroll的数量
+    },
+    dest: {
+      index: TargetIndexName,
+      type: 'doc',
+    },
+    script: { // 执行脚本
+      lang: 'painless',
+      source: "def dateString = ctx._source['@timestamp'].toString(); " +
+        'def inputFormat = new SimpleDateFormat("yyyy-MM-dd");' +
+        'def myDate = inputFormat.parse(dateString);' +
+        "def outputFormat = new SimpleDateFormat('yyyyMM');" +
+        'def formatTime = outputFormat.format(myDate);' +
+        "ctx._index = 'access-logger-' + (formatTime);",
+    },
+};
+```
+
+#### 2.2.3. `Search APIs`
+
+### 2.3. 数据结构
 
 - 业务能力
     - 非关系
@@ -113,76 +158,85 @@ Elasticsearch是一个分布式RESTful搜索和分析引擎，能够解决越来
 - 非实时数据（库存、价格）
     - 数据统计延迟
 
-#### 2.2.1. Index
+#### 2.3.1. `Index`
 
-##### 2.2.1.1. 原理
+##### 2.3.1.1. 原理
 
 - 倒排索引
 
-##### 2.2.1.2. type
+##### 2.3.1.2. `alias`
 
-- [Removal of mapping types][]
+##### 2.3.1.3. `setting`
 
-##### 2.2.1.3. alias
+- `routing`
 
-- routing
-
-##### 2.2.1.4. mapping
+#### 2.3.2. `Mapping`
 
 - 只增不可删改
-- field type
-    - [字段类型(field type)](https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping-types.html)
-- field fields
+
+##### 2.3.2.1. `type`
+
+- [Removal of mapping types][]
+  
+##### 2.3.2.2. `Field datatypes`
+
+- [字段类型(field type)](https://www.elastic.co/guide/en/elasticsearch/reference/current/mapping-types.html)
+
+#### 2.3.3. `Meta-Fields`
+
+- _source
+
+#### 2.3.4. `Mapping parameters`
+
+- store
+
+#### 2.3.5. `Analysis`
+
 - Analyzers
 - Tokenizers
     - 中文分词（IK、jieba）
     - 拼音分词（pinyin）
 
-##### 2.2.1.5. setting
+### 2.4. 数据查询与聚合
 
-- _source
-- store
+#### 2.4.1. `Search`
 
-### 2.3. 数据查询与聚合
-
-#### 2.3.1. Search
-
-##### 2.3.1.1. score
+##### 2.4.1.1. `score`
 
 - [How scoring works in Elasticsearch](https://www.compose.com/articles/how-scoring-works-in-elasticsearch/)
 - tf-idf
 - BM25，[BM25 The Next Generation of Lucene Relevance](http://opensourceconnections.com/blog/2015/10/16/bm25-the-next-generation-of-lucene-relevation/)
 
-##### 2.3.1.2. match与term
+##### 2.4.1.2. `match`与`term`
 
 - [elasticsearch 查询（match和term）](https://www.cnblogs.com/yjf512/p/4897294.html)
 - [suggest & search](https://github.com/diandainfo/ess_api/blob/master/doc/elasticsearch/search/readme.md#3-suggest)
 
-##### 2.3.1.3. from+size
+##### 2.4.1.3. `from`+`size`
 
 - [Elasticsearch Reference [6.1] » Search APIs » Request Body Search » From / Size](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-request-from-size.html)
 - `max_result_window`
 
-##### 2.3.1.4. Highlighting
+##### 2.4.1.4. `Highlighting`
 
 - [Elasticsearch Reference [6.1] » Search APIs » Request Body Search » Highlighting](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-request-highlighting.html)
 
-#### 2.3.2. Query
+#### 2.4.2. `Query`
 
-##### 2.3.2.1. scroll query
+##### 2.4.2.1. `scroll query`
 
-##### 2.3.2.2. geo queries
+##### 2.4.2.2. `geo queries`
 
-#### 2.3.3. Suggesters
+#### 2.4.3. `Suggesters`
 
-#### 2.3.4. Aggregates
+#### 2.4.4. `Aggregates`
 
 - 解决问题：多维度聚合、top级查询
 - [top级聚合：Elasticsearch Reference [6.1] » Aggregations » Metrics Aggregations » Top Hits Aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-metrics-top-hits-aggregation.html)
 - [sum聚合：Elasticsearch Reference [6.1] » Aggregations » Metrics Aggregations » Sum Aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-metrics-sum-aggregation.html)
 - [子查询、交叉维度聚合：Elasticsearch Reference [6.1] » Aggregations » Bucket Aggregations » Children Aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-children-aggregation.html)
 
-### 2.4. 解决方案
+### 2.5. 解决方案
 
 ## 3. 参考文献
 
