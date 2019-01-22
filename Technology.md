@@ -161,6 +161,8 @@ chmod a+x filename
 
 - `lsof`
 
+- `top`
+
 ##### 3.2.2.2. 自定义命令
 
 - `Mac`自定义`shell`命令
