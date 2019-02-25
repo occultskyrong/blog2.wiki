@@ -5,20 +5,29 @@
 <!-- TOC depthFrom:2 -->
 
 - [1. 概述](#1-概述)
-    - [1.1. 认知与说明](#11-认知与说明)
-        - [1.1.1. `ElasticSearch`与`Elastic Stack`](#111-elasticsearch与elastic-stack)
-        - [1.1.2. 我在干什么？](#112-我在干什么)
-        - [1.1.3. 其他](#113-其他)
-    - [1.2. 中英文对照](#12-中英文对照)
-    - [1.3. 特性](#13-特性)
+    - [1.1. 环境说明](#11-环境说明)
+    - [1.2. 认知与说明](#12-认知与说明)
+        - [1.2.1. `ElasticSearch`与`Elastic Stack`](#121-elasticsearch与elastic-stack)
+        - [1.2.2. 我在干什么？](#122-我在干什么)
+        - [1.2.3. 其他](#123-其他)
+    - [1.3. 中英文对照](#13-中英文对照)
+    - [1.4. 特性](#14-特性)
 - [2. 集群](#2-集群)
     - [2.1. 集群](#21-集群)
     - [2.2. 节点](#22-节点)
-    - [2.3. 高可用](#23-高可用)
-    - [2.4. 客户端](#24-客户端)
+    - [2.3. 内存管理](#23-内存管理)
+        - [2.3.1. 堆内存，Heap Memory](#231-堆内存heap-memory)
+            - [2.3.1.1. 大小和交换](#2311-大小和交换)
+            - [2.3.1.2. 分类](#2312-分类)
+        - [2.3.2. 非堆内存](#232-非堆内存)
+        - [2.3.3. 参考文章](#233-参考文章)
+    - [2.4. 高可用](#24-高可用)
+    - [2.5. 客户端](#25-客户端)
 - [3. `API`](#3-api)
     - [3.1. 通用信息](#31-通用信息)
+        - [3.1.1. 参数列表](#311-参数列表)
     - [3.2. `cat APIs`](#32-cat-apis)
+        - [3.2.1. 通用参数](#321-通用参数)
     - [3.3. `Indices APIs`](#33-indices-apis)
     - [3.4. `Document APIs`](#34-document-apis)
         - [3.4.1. `reindex`](#341-reindex)
@@ -53,9 +62,14 @@
 
 ## 1. 概述
 
-### 1.1. 认知与说明
+### 1.1. 环境说明
 
-#### 1.1.1. `ElasticSearch`与`Elastic Stack`
+- 系统环境以`CentOS 7.x`为主
+- `ES_HOME` 即为 `ElasticSearch` 的安装目录
+
+### 1.2. 认知与说明
+
+#### 1.2.1. `ElasticSearch`与`Elastic Stack`
 
 `Elastic Stack` 主要包括 `ElasticSearch`、`Logstash`、`Kibana`、`Beats`等产品。具体的产品矩阵，见[Products][] 。
 
@@ -75,23 +89,23 @@
 
 支持但不限于：数据存储、全文检索、数据查询与聚合、LBS查询。
 
-#### 1.1.2. 我在干什么？
+#### 1.2.2. 我在干什么？
 
 市面上有大量的ES相关的介绍和权威指南的翻译，本着来源第一手资源的目的，记录实际应用中遇到各个知识点。整理自己对ES整个体系的认知。能够帮助其他人是更好的。
 这不是权威指南，只是一个人个人认知的整理文档。
 
-#### 1.1.3. 其他
+#### 1.2.3. 其他
 
 - 语言：尽可能使用中文说明，部分英文单词在翻译成中文无法有效表述其原始含义的，保留原英文表述
 
-### 1.2. 中英文对照
+### 1.3. 中英文对照
 
 | 英文     | 复数      | 中文翻译 | 说明                                                         |
 | -------- | --------- | -------- | ------------------------------------------------------------ |
 | document | documents | 文档     | 又docs，ES中最基础的单元化数据结构，类似于数据库中`行`的概念 |
 | index    | indices   | 索引     | ES中结构化数据组织形式，类似与数据库中`表`的概念             |
 
-### 1.3. 特性
+### 1.4. 特性
 
 `ElasticSearch`异于其他`DB`的特征，难以评价、分辨这些特征是优点、亦或是缺点。
 
@@ -115,13 +129,84 @@
 ### 2.2. 节点
 
 - 节点类型与数量
-    - [Elasticsearch Reference [6.1] » Modules » Node][Node]
+    - [Elasticsearch » Modules » Node][]
     - *master脑裂*
-    - [Elasticsearch集群的脑裂问题](http://blog.csdn.net/cnweike/article/details/39083089)
-    - [关于Elasticsearch集群脑裂brain-split的预防与解决](http://blog.csdn.net/wuyzhen_csdn/article/details/73744233)
+    > - [Elasticsearch集群的脑裂问题](http://blog.csdn.net/cnweike/article/details/39083089)
+    > - [关于Elasticsearch集群脑裂brain-split的预防与解决](http://blog.csdn.net/wuyzhen_csdn/article/details/73744233)
     - master 功能与资源配置
 
-### 2.3. 高可用
+### 2.3. 内存管理
+
+由于 ElasticSearch 是一个基于 Lucene 的 Java 开发的应用 ，所以内存占用分为两部分。
+一部分是由JVM管理的堆内存，另一部分为Lucene管理的非堆内存。
+
+> [Elasticsearch: 权威指南 » 管理、监控和部署 » 部署 » 堆内存:大小和交换][]
+>
+> 当然，内存对于 Elasticsearch 来说绝对是重要的，它可以被许多内存数据结构使用来提供更快的操作。但是说到这里， 还有另外一个内存消耗大户 非堆内存 （off-heap）：Lucene。
+>
+> Lucene 被设计为可以利用操作系统底层机制来缓存内存数据结构。 Lucene 的段是分别存储到单个文件中的。因为段是不可变的，这些文件也都不会变化，这是对缓存友好的，同时操作系统也会把这些段文件缓存起来，以便更快的访问。
+>
+> Lucene 的性能取决于和操作系统的相互作用。如果你把所有的内存都分配给 Elasticsearch 的堆内存，那将不会有剩余的内存交给 Lucene。 这将严重地影响全文检索的性能。
+>
+> 标准的建议是把 50％ 的可用内存作为 Elasticsearch 的堆内存，保留剩下的 50％。当然它也不会被浪费，Lucene 会很乐意利用起余下的内存。
+>
+> 如果你不需要对分词字符串做聚合计算（例如，不需要 fielddata ）可以考虑降低堆内存。堆内存越小，Elasticsearch（更快的 GC）和 Lucene（更多的内存用于缓存）的性能越好。
+
+#### 2.3.1. 堆内存，Heap Memory
+
+##### 2.3.1.1. 大小和交换
+
+- 堆内存大小设置的原则
+    - 默认1G，不够用，建议加大
+    - 小于总内存的1/2
+    - 不大于26G
+
+```shell
+# 设置大小
+vim ./config/jvm.option
+## 确保堆内存最小值（ Xms ）与最大值（ Xmx ）的大小是相同的，防止程序在运行时改变堆内存大小， 这是一个很耗系统资源的过程。
+-Xms5g
+-Xmx5g
+```
+
+- 关闭内存交换
+
+> [centos7开启交换内存][]
+
+```shell
+# 查看当前内存交换
+free -m
+top
+## Swap栏
+```
+
+##### 2.3.1.2. 分类
+
+> [Day19 ES内存那点事][]
+>
+> 应用层面生成大量长生命周期的对象，是给heap造成压力的主要原因。
+> 例如读取一大片数据在内存中进行排序，或者在heap内部建cache缓存大量数据。
+> 如果GC释放的空间有限，而应用层面持续大量申请新对象，GC频度就开始上升，同时会消耗掉很多CPU时间。严重时可能恶性循环，导致整个集群停工。
+> 因此在使用ES的过程中，要知道哪些设置和操作容易造成以上问题，有针对性的予以规避。
+>
+> 其次，Lucene的倒排索引(Inverted Index)是先在内存里生成，然后定期以段文件(segment file)的形式刷到磁盘的。
+> 每个段实际就是一个完整的倒排索引，并且一旦写到磁盘上就不会做修改。
+> API层面的文档更新和删除实际上是增量写入的一种特殊文档，会保存在新的段里。
+> 不变的段文件易于被操作系统cache，热数据几乎等效于内存访问。
+
+- segment memory 段内存
+
+#### 2.3.2. 非堆内存
+
+#### 2.3.3. 参考文章
+
+> - https://www.elastic.co/guide/cn/elasticsearch/guide/current/_limiting_memory_usage.html
+> - https://blog.csdn.net/u011032846/article/details/78087272
+> - https://blog.csdn.net/laoyang360/article/details/79998974
+> - https://elasticsearch.cn/question/3995
+> - https://www.elastic.co/blog/a-heap-of-trouble
+
+### 2.4. 高可用
 
 - date数据容灾
     - master 节点数量、节点内存
@@ -132,13 +217,58 @@
 - 分布式文档存储
     - [Elasticsearch: 权威指南 » 基础入门 » 分布式文档存储](https://www.elastic.co/guide/cn/elasticsearch/guide/current/distributed-docs.html) 
 
-### 2.4. 客户端
+### 2.5. 客户端
 
 ## 3. `API`
 
 ### 3.1. 通用信息
 
+#### 3.1.1. 参数列表
+
+- `| sort -rnk1` 管道排序，按照第1列进行排序
+- `&pretty` 使用 `json` 格式化展示数据
+- `-H "Accept: application/json"` 接收`form`参数传值
+
+##### 通用配置
+
+> [Elasticsearch » API Conventions » Common options][]
+
+- `time units`
+
+<!-- TODO:补充 time math -->
+
+- `Byte size units`
+
+| unit | meaning     |
+| ---- | ----------- |
+| `b`  | `Bytes`     |
+| `kb` | `Kilobytes` |
+| `mb` | `Megabytes` |
+| `gb` | `Gigabytes` |
+| `tb` | `Terabytes` |
+| `pb` | `Petabytes` |
+
 ### 3.2. `cat APIs`
+
+#### 3.2.1. 通用参数
+
+| 参数            | 缩写              | 说明                                                  |
+| --------------- | ----------------- | ----------------------------------------------------- |
+| Verbose         | `v`               | 是否打开详细输出（展示表头）                          |
+| Help            | `help`            | 帮助文档                                              |
+| Headers         | `h`               | `h=ip,port` 限定需要展示的列项                        |
+| Numeric formats | `bytes/size/time` | 设置单位                                              |
+| Response format | `format`          | `format=text/json/smile/yaml/cbor` 返回数据的展示格式 |
+| Sort            | `s`               | `s=column1:desc,column2:asc` 设置排序列               |
+
+### `cat nodes`
+
+> [Elasticsearch Reference » cat APIs » cat nodes][]
+
+#### `Columns`
+
+> 见 catNodesColumns.md
+
 
 ### 3.3. `Indices APIs`
 
@@ -304,20 +434,31 @@ POST /index-name/_open
 
 ---
 
-<!-- elastic.co -->
-[Products]: https://www.elastic.co/products
-[Products » Elasticsearch]: https://www.elastic.co/products/elasticsearch
-[Removal of mapping types]: https://www.elastic.co/guide/en/elasticsearch/reference/current/removal-of-types.html
+<!-- 以下内容按照链接引用标记的字典序排名 -->
 
-<!-- Elasticsearch Reference -->
-
-<!-- » Indices APIs  -->
-[Open / Close Index API]: https://www.elastic.co/guide/en/elasticsearch/reference/current/indices-open-close.html#indices-open-close
-
-<!-- GitHub -->
+<!-- blog -->
+[centos7开启交换内存]: http://zixuephp.net/article-335.html
 
 <!-- CSDN -->
 
+<!-- elastic.co -->
+[Products]: https://www.elastic.co/products
+[Products » Elasticsearch]: https://www.elastic.co/products/elasticsearch
+
+<!-- elasticsearch.cn -->
+[Day19 ES内存那点事]: https://elasticsearch.cn/article/32
+
+<!-- Elasticsearch Reference -->
 [Basic Concepts]:https://www.elastic.co/guide/en/elasticsearch/reference/6.1/_basic_concepts.html
+[Elasticsearch Reference » cat APIs » cat nodes]: https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-nodes.html
+[Elasticsearch Reference » Modules » Node]: https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-node.html
+[Elasticsearch Reference » API Conventions » Common options]: https://www.elastic.co/guide/en/elasticsearch/reference/current/common-options.html
+[Open / Close Index API]: https://www.elastic.co/guide/en/elasticsearch/reference/current/indices-open-close.html#indices-open-close
+[Removal of mapping types]: https://www.elastic.co/guide/en/elasticsearch/reference/current/removal-of-types.html
+<!-- 权威指南 -->
+[Elasticsearch: 权威指南 » 管理、监控和部署 » 部署 » 堆内存:大小和交换]: https://www.elastic.co/guide/cn/elasticsearch/guide/current/heap-sizing.html
+
+<!-- GitHub -->
 [集群安装说明]: https://github.com/diandainfo/search_api_server/blob/master/doc/Installation.md#elasticsearch
-[Node]: https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-node.html#modules-node
+
+<!-- 待归档 -->

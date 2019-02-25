@@ -17,12 +17,13 @@
 - [3. 底层原理](#3-底层原理)
     - [3.1. 操作系统](#31-操作系统)
     - [3.2. Linux](#32-linux)
-        - [3.2.1. 文件系统](#321-文件系统)
-            - [3.2.1.1. 文件权限](#3211-文件权限)
-            - [3.2.1.2. Linux下各文件夹功能](#3212-linux下各文件夹功能)
-        - [3.2.2. Shell命令](#322-shell命令)
-            - [3.2.2.1. 工具命令](#3221-工具命令)
-            - [3.2.2.2. 自定义命令](#3222-自定义命令)
+        - [3.2.1. 操作系统](#321-操作系统)
+        - [3.2.2. 文件系统](#322-文件系统)
+            - [3.2.2.1. 文件权限](#3221-文件权限)
+            - [3.2.2.2. Linux下各文件夹功能](#3222-linux下各文件夹功能)
+        - [3.2.3. Shell命令](#323-shell命令)
+            - [3.2.3.1. 工具命令](#3231-工具命令)
+            - [3.2.3.2. 自定义命令](#3232-自定义命令)
     - [3.3. Http协议](#33-http协议)
     - [3.4. JVM](#34-jvm)
 - [4. 基础知识](#4-基础知识)
@@ -92,9 +93,25 @@
 
 ### 3.2. Linux
 
-#### 3.2.1. 文件系统
+#### 3.2.1. 操作系统
 
-##### 3.2.1.1. 文件权限
+##### CentOS
+
+##### Mac OS
+
+- `Homebrew` ，`macOS` 缺失的软件包的管理器
+
+```shell
+# 包管理工具 Homerew
+# 安装xxx包
+brew install xxx
+```
+
+##### Ubuntu
+
+#### 3.2.2. 文件系统
+
+##### 3.2.2.1. 文件权限
 
 > **`COPY FROM`**[Linux 下 ls -l 命令执行显示结果的每一列含义](https://blog.csdn.net/zhuoya_/article/details/77418413)
 >
@@ -113,7 +130,7 @@ chmod a+x filename
 
 - 变更权限
 
-##### 3.2.1.2. Linux下各文件夹功能
+##### 3.2.2.2. Linux下各文件夹功能
 
 > **`COPY FROM`**[Linux文件系统](http://c.biancheng.net/cpp/html/2779.html)
 
@@ -136,9 +153,9 @@ chmod a+x filename
 | /var  | variable，主要包含一些可变长度的文件，会经常对数据进行读写，例如日志文件和打印队列里的文件。                 |
 <!-- markdownlint-enable MD013 -->
 
-#### 3.2.2. Shell命令
+#### 3.2.3. Shell命令
 
-##### 3.2.2.1. 工具命令
+##### 3.2.3.1. 工具命令
 
 - `axel`
     - 说明：
@@ -154,16 +171,31 @@ chmod a+x filename
     > [Linux下载工具wget和axel简介](https://www.kafan.cn/edu/6141522.html)
     > [Linux命令大全 » 网络管理 » axel](http://man.linuxde.net/axel)
 
-- `tree`
+- `free`
 - `ls`
 
 > [MAC OS X 命令终端的颜色显示](https://blog.csdn.net/wxqee/article/details/49406597)
 
 - `lsof`
-
 - `top`
+- `tree`
+- `zsh`
 
-##### 3.2.2.2. 自定义命令
+> [brew install zsh](sh -c "$(wget https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh -O -)")
+> [解决OSX使用oh-my-zsh后.bash_profile自定义失效](https://www.jianshu.com/p/4eedd5fb77fa)
+
+```shell
+# 安装
+sh -c "$(wget https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh -O -)"
+# 加载系统配置 ~/.bash_profile
+vim ~/.zshrc
+## 增加代码
+source ~/.bash_profile
+# 重加载zsh配置
+source ~/.zshrc
+```
+
+##### 3.2.3.2. 自定义命令
 
 - `Mac`自定义`shell`命令
 
