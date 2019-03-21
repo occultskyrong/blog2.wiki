@@ -182,7 +182,7 @@ chmod a+x filename
 - `free`
 - `ls`
 
-> [MAC OS X 命令终端的颜色显示](https://blog.csdn.net/wxqee/article/details/49406597)
+> **`COPY FROM`** [MAC OS X 命令终端的颜色显示](https://blog.csdn.net/wxqee/article/details/49406597)
 
 - `lsof`
 - `top`
@@ -206,7 +206,7 @@ ls -l /proc/xxx/cwd
 
 - `Mac`自定义`shell`命令
 
-> [Mac: Alias[设置命令的别名]](https://www.cnblogs.com/ihojin/p/mac-align.html)
+> **`COPY FROM`** [Mac: Alias[设置命令的别名]](https://www.cnblogs.com/ihojin/p/mac-align.html)
 
 ```shell
 # 编辑，新增命令别名
@@ -259,9 +259,9 @@ source ~/.zshrc
 
 #### 4.3.1. `MapReduce`
 
-> [MapReduce: Simplified Data Processing on Large Clusters](https://ai.google/research/pubs/pub62)
+> **`COPY FROM`** [MapReduce: Simplified Data Processing on Large Clusters](https://ai.google/research/pubs/pub62)
 >
-> [[翻译]MapReduce: Simplified Data Processing on Large Clusters](https://www.cnblogs.com/fuzhe1989/p/3413457.html)
+> **`COPY FROM`** [[翻译]MapReduce: Simplified Data Processing on Large Clusters](https://www.cnblogs.com/fuzhe1989/p/3413457.html)
 
 #### 4.3.2. `Bit-map`
 
@@ -292,9 +292,9 @@ source ~/.zshrc
 
 Semantic Versioning Specification. 语义版本规范
 
-> [Git打标签与版本控制规范](https://www.cnblogs.com/walls/p/9077958.html)
+> **`COPY FROM`** [Git打标签与版本控制规范](https://www.cnblogs.com/walls/p/9077958.html)
 >
-> [semver/semver](https://github.com/semver/semver)
+> **`COPY FROM`** [semver/semver](https://github.com/semver/semver)
 
 #### 5.6.2. Git
 
@@ -334,9 +334,40 @@ commitizen init cz-conventional-changelog --save --save-exact
 
 ```
 
-##### 5.6.2.4. `git rm & git rm --cached`
+##### 5.6.2.4. 工作区、暂存区、本地仓库、远程仓库
 
-> **`COPY FROM`** [git rm与git rm --cached](https://www.cnblogs.com/toward-the-sun/p/6599656.html)
+> **`COPY FROM`** [工作区和暂存区 - 廖雪峰的官方网站](https://www.liaoxuefeng.com/wiki/0013739516305929606dd18361248578c67b8067c8c017b000/0013745374151782eb658c5a5ca454eaa451661275886c6000)
+
+- 工作区（`Working Directory`）
+
+除 `.git` 文件夹以外的目录结构
+
+- 暂存区（`Stage`）
+
+`.git` 文件夹中记录（当前分支下本地仓库中）文件变动的情况
+
+```bash
+Changes to be committed:
+  (use "git reset HEAD <file>..." to unstage)
+
+	modified:   a/b/c.js
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git checkout -- <file>..." to discard changes in working directory)
+
+	modified:   a/b/c.js
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+```
+
+- 使用 `git status` 可以查看当前分支下工作区中文件变动
+    - 使用 `git checkout -- <file>` 可`丢弃`当前分支下工作区中文件变动
+- 使用 `git add <file>` 即将工作区变动的文件内容加入到暂存区中
+    - 使用 `git reset HEAD <file>` 可`回退`缓存区中变动
+- 使用 `git commit` 即将暂存区所有内容提交到当前分支的本地仓库
+- 使用 `git push` 即将本地仓库中变动内容推送到远程仓库中
 
 ##### 5.6.2.5. 分支操作
 
@@ -418,7 +449,7 @@ git push
 
 #### 6.1.1. docker命令
 
-> [Docker run 命令 | 菜鸟教程](http://www.runoob.com/docker/docker-run-command.html)
+> **`COPY FROM`** [Docker run 命令 | 菜鸟教程](http://www.runoob.com/docker/docker-run-command.html)
 
 ```shell
 
@@ -473,15 +504,15 @@ mysql> FLUSH PRIVILEGES;
 
 ### 6.2. 单元测试
 
-> [全栈测试实战：用Jest测试Vue+Koa全栈应用](https://blog.csdn.net/itheima_Wujie/article/details/78566617)
+> **`COPY FROM`** [全栈测试实战：用Jest测试Vue+Koa全栈应用](https://blog.csdn.net/itheima_Wujie/article/details/78566617)
 
 #### 6.2.1. Mocha
 
 #### 6.2.2. Jest
 
-> [Async testing Koa with Jest](https://hackernoon.com/async-testing-koa-with-jest-1b6e84521b71)
+> **`COPY FROM`** [Async testing Koa with Jest](https://hackernoon.com/async-testing-koa-with-jest-1b6e84521b71)
 >
-> [A clear and concise introduction to testing Koa with Jest and Supertest](https://www.valentinog.com/blog/testing-api-koa-jest/)
+> **`COPY FROM`** [A clear and concise introduction to testing Koa with Jest and Supertest](https://www.valentinog.com/blog/testing-api-koa-jest/)
 
 #### 6.2.3. SuperTest
 
@@ -495,7 +526,7 @@ mysql> FLUSH PRIVILEGES;
 
 - sort
 
-> [Array.prototype.sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)
+> **`COPY FROM`** [Array.prototype.sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)
 >
 > arr.sort([compareFunction])
 >
@@ -590,7 +621,7 @@ function compare(a, b) {
 
 #### 8.1.1. 锁机制
 
-> [『浅入浅出』MySQL 和 InnoDB](https://draveness.me/mysql-innodb)
+> **`COPY FROM`** [『浅入浅出』MySQL 和 InnoDB](https://draveness.me/mysql-innodb)
 
 ### 8.2. Mongo
 
@@ -598,7 +629,7 @@ function compare(a, b) {
 
 ##### 8.2.1.1. ObjectId Generator
 
-> [Generating Globally Unique Identifiers for Use with MongoDB](https://www.mongodb.com/blog/post/generating-globally-unique-identifiers-for-use-with-mongodb)
+> **`COPY FROM`** [Generating Globally Unique Identifiers for Use with MongoDB](https://www.mongodb.com/blog/post/generating-globally-unique-identifiers-for-use-with-mongodb)
 
 #### 8.2.2. Mongoose
 
@@ -606,9 +637,9 @@ function compare(a, b) {
 
 - 数组数据结构
 
-> [Mongoose >> Populate](https://mongoosejs.com/docs/populate.html)
+> **`COPY FROM`** [Mongoose >> Populate](https://mongoosejs.com/docs/populate.html)
 >
-> [Mongoose - using Populate on an array of ObjectId](https://stackoverflow.com/questions/10568281/mongoose-using-populate-on-an-array-of-objectid)
+> **`COPY FROM`** [Mongoose - using Populate on an array of ObjectId](https://stackoverflow.com/questions/10568281/mongoose-using-populate-on-an-array-of-objectid)
 
 ```JavaScript
 const { Schema } = require('mongoose');
@@ -624,15 +655,15 @@ const demo = new Schema({
 
 - 查询结果的构造及解析
 
-> [Add a new property to Mongoose Document after fetch [duplicate]](https://stackoverflow.com/questions/31534534/add-a-new-property-to-mongoose-document-after-fetch)
+> **`COPY FROM`** [Add a new property to Mongoose Document after fetch [duplicate]](https://stackoverflow.com/questions/31534534/add-a-new-property-to-mongoose-document-after-fetch)
 
 ##### 8.2.2.3. `Aggregate`
 
 - 聚合查询中时间匹配查询
 
-> [Mongo: dates in match aggregate query seem to be ignored](https://stackoverflow.com/questions/15024383/mongo-dates-in-match-aggregate-query-seem-to-be-ignored)
+> **`COPY FROM`** [Mongo: dates in match aggregate query seem to be ignored](https://stackoverflow.com/questions/15024383/mongo-dates-in-match-aggregate-query-seem-to-be-ignored)
 >
-> [Aggregate $match with ISODate](https://github.com/Automattic/mongoose/issues/1599)
+> **`COPY FROM`** [Aggregate $match with ISODate](https://github.com/Automattic/mongoose/issues/1599)
 
 ```JavaScript
 Model.aggregate([{ $match: { createdAt: { $gte: new Date(start) , $lte: new Date(end) } } }]);
