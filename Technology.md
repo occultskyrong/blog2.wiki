@@ -76,7 +76,7 @@
         - [7.3.1. Modules](#731-modules)
         - [7.3.2. 生产问题](#732-生产问题)
             - [7.3.2.1. 内存泄漏](#7321-内存泄漏)
-            - [7.3.2.2. 编码问题](#7322-编码问题)
+            - [7.3.2.2. 文件编码问题](#7322-文件编码问题)
     - [7.4. TypeScript](#74-typescript)
 - [8. 数据库](#8-数据库)
     - [8.1. MySQL](#81-mysql)
@@ -501,10 +501,10 @@ mysql> FLUSH PRIVILEGES;
 >
 > - If compareFunction is not supplied, all non-undefined array elements are sorted by converting them to strings and comparing strings in UTF-16 code units order.
 > - For example, "banana" comes before "cherry".
-> - In a numeric sort, 9 comes before 80, but because numbers are converted to strings, "80" comes before "9" in Unicode order. 
+> - In a numeric sort, 9 comes before 80, but because numbers are converted to strings, "80" comes before "9" in Unicode order.
 > - All undefined elements are sorted to the end of the array.
 
-`compareFunction`的返回值限定为1、-1、0
+`compareFunction`的返回值限定为`1、-1、0`
 
 ```JavaScript
 function compare(a, b) {
@@ -525,30 +525,59 @@ function compare(a, b) {
 
 #### 7.3.1. Modules
 
-> See [./NodeModules.md](./NodeModules.md)
+`NodeJS` 中 常使用的 `module` 库，见对应 `Git` 仓库
+
+> [./GitRepository.md](./GitRepository.md)
 
 #### 7.3.2. 生产问题
 
 ##### 7.3.2.1. 内存泄漏
 
-##### 7.3.2.2. 编码问题
+##### 7.3.2.2. 文件编码问题
 
-因为`Node`的编码统一使用`UTF-8`，所以极少有可能遇到编码的问题，但是也非绝对，当上传、下载文件时，文件内部的编码一般不是`UTF-8`，导致`Node`文件流生成的`Buffer`对象时产生乱码。
-解决方式：
+**Where** ：因为`Node`的编码统一使用`UTF-8`，所以极少有可能遇到编码的问题，但是也非绝对，当上传、下载文件时，文件内部的编码一般不是`UTF-8`，导致`Node`文件流生成的`Buffer`对象时产生乱码。
 
-- 上传文件
-- 下载文件
+**How** ：
 
-```javascript
+- 上传文件到服务端
+
+```JavaScript
+  const chardet = require('chardet');
+  const { buffer } = file; // 从文件读取字节流
+  let charset = chardet.detect(buffer); // 获取文件字节流的编码
+  console.log(`猜测文件编码:${charset}`);
+  // GBK会识别为GB18030编码
+  if (['GB18030', 'UTF-8'].indexOf(charset) === -1) { charset = 'GBK'; }
+  let string;
+  if (charset !== 'UTF-8') {
+    const iconv = new Iconv(charset, 'UTF-8'); // 转码器
+    const newBuffer = iconv.convert(buffer); // 转码
+    string = newBuffer.toString('utf8'); // 解码
+  } else {
+    string = buffer.toString('utf8');
+  }
+```
+
+- 从服务端下载文件
+
+```JavaScript
   const json={}; // 生成对应json或者其他数据
   const iconv = new Iconv('UTF-8', 'GBK//IGNORE'); // 定义buffer的转码器
-  const content = iconv.convert(json);
-  const filename = iconv.convert('文件名.csv').toString('binary');
+  const content = iconv.convert(json); // 数据转码
+  let filename ='文件名.csv';
   res.setHeader('Pragma', 'public');
   res.setHeader('Expires', '0');
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
   res.setHeader('Content-Type', 'text/csv; charset=GBK');
-  res.setHeader('Content-Disposition', 'attachment;filename="' + filename + '"');
+  // 根据浏览器确定文件名的编码方式
+  if (userAgent.indexOf('msie') >= 0 || userAgent.indexOf('edge') >= 0) { // IE及edge浏览器
+    res.setHeader('Content-Disposition', 'attachment;filename=' + encodeURIComponent(filename));
+  } else if (userAgent.indexOf('firefox') >= 0) { // 火狐系浏览器
+    res.setHeader('Content-Disposition', 'attachment;filename*="utf8*\'\'' + encodeURIComponent(filename)   +'"');
+  } else { // 其他浏览器：chrome内核浏览器
+    filename = iconv.convert(filename).toString('binary');
+    res.setHeader('Content-Disposition', 'attachment;filename=' + filename);
+  }
   res.setHeader('Content-Length', content.length);
   res.end(content);
 ```
