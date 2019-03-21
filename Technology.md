@@ -18,19 +18,27 @@
     - [3.1. 操作系统](#31-操作系统)
     - [3.2. Linux](#32-linux)
         - [3.2.1. 操作系统](#321-操作系统)
+            - [3.2.1.1. CentOS](#3211-centos)
+            - [3.2.1.2. Mac OS](#3212-mac-os)
+            - [3.2.1.3. Ubuntu](#3213-ubuntu)
         - [3.2.2. 文件系统](#322-文件系统)
             - [3.2.2.1. 文件权限](#3221-文件权限)
             - [3.2.2.2. Linux下各文件夹功能](#3222-linux下各文件夹功能)
         - [3.2.3. Shell命令](#323-shell命令)
             - [3.2.3.1. 工具命令](#3231-工具命令)
-            - [3.2.3.2. 自定义命令](#3232-自定义命令)
+            - [3.2.3.2. 实用命令](#3232-实用命令)
+            - [3.2.3.3. 自定义命令](#3233-自定义命令)
     - [3.3. Http协议](#33-http协议)
+        - [3.3.1. Header](#331-header)
     - [3.4. JVM](#34-jvm)
 - [4. 基础知识](#4-基础知识)
-    - [4.1. 数据处理](#41-数据处理)
-        - [4.1.1. MapReduce](#411-mapreduce)
+    - [4.1. 数据结构](#41-数据结构)
     - [4.2. 架构](#42-架构)
         - [4.2.1. Remote Procedure Calls](#421-remote-procedure-calls)
+    - [4.3. 算法](#43-算法)
+        - [4.3.1. `MapReduce`](#431-mapreduce)
+        - [4.3.2. `Bit-map`](#432-bit-map)
+        - [4.3.3. `Bloom Filter`](#433-bloom-filter)
 - [5. 工具或架构](#5-工具或架构)
     - [5.1. ZooKeeper](#51-zookeeper)
     - [5.2. K8S](#52-k8s)
@@ -50,6 +58,7 @@
     - [5.8. NPM](#58-npm)
         - [5.8.1. `npm outdated`](#581-npm-outdated)
         - [5.8.2. `npm update`](#582-npm-update)
+        - [5.8.3. `npm cache`](#583-npm-cache)
     - [5.9. Yarn](#59-yarn)
 - [6. 工程化](#6-工程化)
     - [6.1. Docker](#61-docker)
@@ -95,9 +104,9 @@
 
 #### 3.2.1. 操作系统
 
-##### CentOS
+##### 3.2.1.1. CentOS
 
-##### Mac OS
+##### 3.2.1.2. Mac OS
 
 - `Homebrew` ，`macOS` 缺失的软件包的管理器
 
@@ -107,7 +116,7 @@
 brew install xxx
 ```
 
-##### Ubuntu
+##### 3.2.1.3. Ubuntu
 
 #### 3.2.2. 文件系统
 
@@ -120,11 +129,10 @@ brew install xxx
 - 文件属性及权限
 
 ```shell
-## 显示该文件夹下所有文件和文件夹
+# 显示该文件夹下所有文件和文件夹
 ls -l
 
-## 增加权限
-### 给所有人增加执行权限
+# 给所有人增加执行权限
 chmod a+x filename
 ```
 
@@ -179,33 +187,32 @@ chmod a+x filename
 - `lsof`
 - `top`
 - `tree`
-- `zsh`
 
-> [brew install zsh](sh -c "$(wget https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh -O -)")
-> [解决OSX使用oh-my-zsh后.bash_profile自定义失效](https://www.jianshu.com/p/4eedd5fb77fa)
+##### 3.2.3.2. 实用命令
+
+能解决某个/某些问题的一个/组命令
+
+- 查询某个命令/软件的安装目录，以 `redis` 举例
 
 ```shell
-# 安装
-sh -c "$(wget https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh -O -)"
-# 加载系统配置 ~/.bash_profile
-vim ~/.zshrc
-## 增加代码
-source ~/.bash_profile
-# 重加载zsh配置
-source ~/.zshrc
+which redis
+whereis redis
+# 若以上无法找到，使用 ps 得到进程号 xxx
+ps -ef | grep redis
+ls -l /proc/xxx/cwd
 ```
 
-##### 3.2.3.2. 自定义命令
+##### 3.2.3.3. 自定义命令
 
 - `Mac`自定义`shell`命令
 
 > [Mac: Alias[设置命令的别名]](https://www.cnblogs.com/ihojin/p/mac-align.html)
 
 ```shell
-## 编辑，新增命令别名
+# 编辑，新增命令别名
 vim ~/.bash_profile
 
-## 更新内建命令
+# 更新内建命令
 source ~/.bash_profile
 ```
 
@@ -213,27 +220,59 @@ source ~/.bash_profile
 
 ```shell
 # User Specific Shell And Functions
-## 查询en0网卡的IP地址
+
+# 查询en0网卡的IP地址
 alias ipget="ipconfig getifaddr en0"
 ```
 
+- `zsh`
+
+```shell
+# 安装
+sh -c "$(wget https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh -O -)"
+
+# 编辑配置文件
+vim ~/.zshrc
+
+# 增加代码
+source ~/.bash_profile
+
+# 重加载zsh配置
+source ~/.zshrc
+```
+
 ### 3.3. Http协议
+
+#### 3.3.1. Header
 
 ### 3.4. JVM
 
 ## 4. 基础知识
 
-### 4.1. 数据处理
+### 4.1. 数据结构
 
-#### 4.1.1. MapReduce
+### 4.2. 架构
+
+#### 4.2.1. Remote Procedure Calls
+
+### 4.3. 算法
+
+#### 4.3.1. `MapReduce`
 
 > [MapReduce: Simplified Data Processing on Large Clusters](https://ai.google/research/pubs/pub62)
 >
 > [[翻译]MapReduce: Simplified Data Processing on Large Clusters](https://www.cnblogs.com/fuzhe1989/p/3413457.html)
 
-### 4.2. 架构
+#### 4.3.2. `Bit-map`
 
-#### 4.2.1. Remote Procedure Calls
+#### 4.3.3. `Bloom Filter`
+
+布隆过滤器，见 `吴军《数学之美》-- 第23章　布隆过滤器`
+
+- **What** ：
+- **Where** : 在较大数量的集合中确定某个值是否存在
+- **How** ：
+- **Why** ：
 
 ## 5. 工具或架构
 
@@ -265,9 +304,9 @@ Semantic Versioning Specification. 语义版本规范
 
 ```shell
 
-## 查询缓存区状态
+# 查询缓存区状态
 git status
-## 添加文件到缓存区
+# 添加文件到缓存区
 git add .
 ```
 
@@ -275,9 +314,9 @@ git add .
 
 ```shell
 
-## 查看提交日志
+# 查看提交日志
 git log --pretty=oneline
-## 查看命令历史
+# 查看命令历史
 git reflog
 ```
 
@@ -287,10 +326,10 @@ git reflog
 
 ```shell
 
-## 全局安装CLI向导
+# 全局安装CLI向导
 npm install -g commitizen
 
-## 然后，在项目目录里，运行下面的命令，使其支持 Angular 的 Commit message 格式。
+# 然后，在项目目录里，运行下面的命令，使其支持 Angular 的 Commit message 格式。
 commitizen init cz-conventional-changelog --save --save-exact
 
 ```
@@ -302,22 +341,22 @@ commitizen init cz-conventional-changelog --save --save-exact
 ##### 5.6.2.5. 分支操作
 
 ```shell
-## 查看分支
+# 查看分支
 git branch
 
-## 创建分支
+# 创建分支
 git branch <name>
 
-## 切换到分支
+# 切换到分支
 git checkout <name>
 
-## 创建+切换分支
+# 创建+切换分支
 git checkout -b <name>
 
-## 合并分支到当前分支
+# 合并分支到当前分支
 git marge <name>
 
-## 删除分支
+# 删除分支
 git branch -d <name>
 ```
 
@@ -326,7 +365,7 @@ git branch -d <name>
 - 自定义配置
 
 ```shell
-## git命令显示颜色
+# git命令显示颜色
 git config --global color.ui true
 ```
 
@@ -334,10 +373,10 @@ git config --global color.ui true
 
 ```shell
 
-## 定义git lg别名
+# 定义git lg别名
 git config --global alias.lg "log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit"
 
-## 定义常用别名
+# 定义常用别名
 git config --global alias.st status
 git config --global alias.co checkout
 git config --global alias.ci commit
@@ -347,17 +386,17 @@ git config --global alias.last 'log -1'
 
 ```shell
 
-## 切换到dev
+# 切换到dev
 git co dev
 
-## 提交dev
+# 提交dev
 git push
 
-## 合并dev到master
+# 合并dev到master
 git co master
 git merge dev
 
-## 提交master
+# 提交master
 git push
 ```
 
@@ -368,6 +407,8 @@ git push
 #### 5.8.1. `npm outdated`
 
 #### 5.8.2. `npm update`
+
+#### 5.8.3. `npm cache`
 
 ### 5.9. Yarn
 
@@ -381,23 +422,23 @@ git push
 
 ```shell
 
-## 查询是否有对应的image，及其版本信息
+# 查询是否有对应的image，及其版本信息
 docker search redis
 
-## 下载最新版本
+# 下载最新版本
 docker pull redis
 
-## 启动镜像，并中转接口，指定启动名称
+# 启动镜像，并中转接口，指定启动名称
 docker run -it --name redis-server -p 6379:6379 redis
 docker run -it --name mongodb -p 27017:27017 mongo
-## 进入容器
+# 进入容器
 docker exec -it mongodb mongo admin
 
-## CTRL+Q+P 退出
+# CTRL+Q+P 退出
 
-## 查看已启动镜像
+# 查看已启动镜像
 docker ps
-## 查看所有镜像
+# 查看所有镜像
 docker ps -a
 ```
 
