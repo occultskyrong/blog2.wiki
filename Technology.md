@@ -39,60 +39,69 @@
         - [4.3.1. `MapReduce`](#431-mapreduce)
         - [4.3.2. `Bit-map`](#432-bit-map)
         - [4.3.3. `Bloom Filter`](#433-bloom-filter)
-- [5. 工具或架构](#5-工具或架构)
-    - [5.1. ZooKeeper](#51-zookeeper)
-    - [5.2. K8S](#52-k8s)
-    - [5.3. Kafka](#53-kafka)
-    - [5.4. 规则引擎](#54-规则引擎)
-    - [5.5. 分布式序列号生成](#55-分布式序列号生成)
-    - [5.6. 版本管理](#56-版本管理)
-        - [5.6.1. SemVer](#561-semver)
-        - [5.6.2. Git](#562-git)
-            - [5.6.2.1. 常用命令](#5621-常用命令)
-            - [5.6.2.2. 不常用命令](#5622-不常用命令)
-            - [5.6.2.3. `git commit`](#5623-git-commit)
-            - [5.6.2.4. `git rm & git rm --cached`](#5624-git-rm--git-rm---cached)
-            - [5.6.2.5. 分支操作](#5625-分支操作)
-            - [5.6.2.6. 自定义`Git`命令](#5626-自定义git命令)
-    - [5.7. Maven](#57-maven)
-    - [5.8. NPM](#58-npm)
-        - [5.8.1. `npm outdated`](#581-npm-outdated)
-        - [5.8.2. `npm update`](#582-npm-update)
-        - [5.8.3. `npm cache`](#583-npm-cache)
-    - [5.9. Yarn](#59-yarn)
-- [6. 工程化](#6-工程化)
-    - [6.1. Docker](#61-docker)
-        - [6.1.1. docker命令](#611-docker命令)
-        - [6.1.2. docker mysql](#612-docker-mysql)
-    - [6.2. 单元测试](#62-单元测试)
-        - [6.2.1. Mocha](#621-mocha)
-        - [6.2.2. Jest](#622-jest)
-        - [6.2.3. SuperTest](#623-supertest)
-- [7. 开发语言](#7-开发语言)
-    - [7.1. Java](#71-java)
-    - [7.2. JavaScript](#72-javascript)
-        - [7.2.1. 你所知道的JavaScript](#721-你所知道的javascript)
-    - [7.3. NodeJS](#73-nodejs)
-        - [7.3.1. Modules](#731-modules)
-        - [7.3.2. 生产问题](#732-生产问题)
-            - [7.3.2.1. 内存泄漏](#7321-内存泄漏)
-            - [7.3.2.2. 文件编码问题](#7322-文件编码问题)
-    - [7.4. TypeScript](#74-typescript)
-- [8. 数据库](#8-数据库)
-    - [8.1. MySQL](#81-mysql)
-        - [8.1.1. 锁机制](#811-锁机制)
-    - [8.2. Mongo](#82-mongo)
-        - [8.2.1. MongoDB](#821-mongodb)
-            - [8.2.1.1. ObjectId Generator](#8211-objectid-generator)
-        - [8.2.2. Mongoose](#822-mongoose)
-            - [8.2.2.1. `Schema`](#8221-schema)
-            - [8.2.2.2. `find`](#8222-find)
-            - [8.2.2.3. `Aggregate`](#8223-aggregate)
-    - [8.3. ElasticSearch](#83-elasticsearch)
-    - [8.4. Spark](#84-spark)
-    - [8.5. Hadoop](#85-hadoop)
-- [9. 解决方案](#9-解决方案)
-    - [9.1. 电商系统](#91-电商系统)
+    - [4.4. 各种锁机制](#44-各种锁机制)
+        - [4.4.1. 乐观锁](#441-乐观锁)
+        - [4.4.2. 悲观锁](#442-悲观锁)
+        - [4.4.3. 分布式锁](#443-分布式锁)
+- [5. 架构设计](#5-架构设计)
+    - [5.1. 分布式](#51-分布式)
+        - [5.1.1. 取号器](#511-取号器)
+        - [5.1.2. 幂等性](#512-幂等性)
+    - [5.2. 高并发](#52-高并发)
+        - [5.2.1. 消息队列](#521-消息队列)
+- [6. 应用工具](#6-应用工具)
+    - [6.1. ZooKeeper](#61-zookeeper)
+    - [6.2. K8S](#62-k8s)
+    - [6.3. Kafka](#63-kafka)
+    - [6.4. 规则引擎](#64-规则引擎)
+    - [6.5. 版本管理](#65-版本管理)
+        - [6.5.1. SemVer](#651-semver)
+        - [6.5.2. Git](#652-git)
+            - [6.5.2.1. 常用命令](#6521-常用命令)
+            - [6.5.2.2. 不常用命令](#6522-不常用命令)
+            - [6.5.2.3. `git commit`](#6523-git-commit)
+            - [6.5.2.4. 工作区、暂存区、本地仓库、远程仓库](#6524-工作区暂存区本地仓库远程仓库)
+            - [6.5.2.5. 分支操作](#6525-分支操作)
+            - [6.5.2.6. 自定义`Git`命令](#6526-自定义git命令)
+    - [6.6. Maven](#66-maven)
+    - [6.7. NPM](#67-npm)
+        - [6.7.1. `npm outdated`](#671-npm-outdated)
+        - [6.7.2. `npm update`](#672-npm-update)
+        - [6.7.3. `npm cache`](#673-npm-cache)
+    - [6.8. Yarn](#68-yarn)
+- [7. 工程化](#7-工程化)
+    - [7.1. Docker](#71-docker)
+        - [7.1.1. docker命令](#711-docker命令)
+        - [7.1.2. docker mysql](#712-docker-mysql)
+    - [7.2. 单元测试](#72-单元测试)
+        - [7.2.1. Mocha](#721-mocha)
+        - [7.2.2. Jest](#722-jest)
+        - [7.2.3. SuperTest](#723-supertest)
+- [8. 开发语言](#8-开发语言)
+    - [8.1. Java](#81-java)
+    - [8.2. JavaScript](#82-javascript)
+        - [8.2.1. 你所知道的JavaScript](#821-你所知道的javascript)
+    - [8.3. NodeJS](#83-nodejs)
+        - [8.3.1. Modules](#831-modules)
+        - [8.3.2. 生产问题](#832-生产问题)
+            - [8.3.2.1. 内存泄漏](#8321-内存泄漏)
+            - [8.3.2.2. 文件编码问题](#8322-文件编码问题)
+    - [8.4. TypeScript](#84-typescript)
+- [9. 数据库](#9-数据库)
+    - [9.1. MySQL](#91-mysql)
+        - [9.1.1. 锁机制](#911-锁机制)
+    - [9.2. Mongo](#92-mongo)
+        - [9.2.1. MongoDB](#921-mongodb)
+            - [9.2.1.1. ObjectId Generator](#9211-objectid-generator)
+        - [9.2.2. Mongoose](#922-mongoose)
+            - [9.2.2.1. `Schema`](#9221-schema)
+            - [9.2.2.2. `find`](#9222-find)
+            - [9.2.2.3. `Aggregate`](#9223-aggregate)
+    - [9.3. ElasticSearch](#93-elasticsearch)
+    - [9.4. Spark](#94-spark)
+    - [9.5. Hadoop](#95-hadoop)
+- [10. 解决方案](#10-解决方案)
+    - [10.1. 电商系统](#101-电商系统)
 
 <!-- /TOC -->
 
@@ -274,21 +283,41 @@ source ~/.zshrc
 - **How** ：
 - **Why** ：
 
-## 5. 工具或架构
+### 4.4. 各种锁机制
 
-### 5.1. ZooKeeper
+#### 4.4.1. 乐观锁
 
-### 5.2. K8S
+#### 4.4.2. 悲观锁
 
-### 5.3. Kafka
+#### 4.4.3. 分布式锁
 
-### 5.4. 规则引擎
+## 5. 架构设计
 
-### 5.5. 分布式序列号生成
+### 5.1. 分布式
 
-### 5.6. 版本管理
+#### 5.1.1. 取号器
 
-#### 5.6.1. SemVer
+分布式序列号生成
+
+#### 5.1.2. 幂等性
+
+### 5.2. 高并发
+
+#### 5.2.1. 消息队列
+
+## 6. 应用工具
+
+### 6.1. ZooKeeper
+
+### 6.2. K8S
+
+### 6.3. Kafka
+
+### 6.4. 规则引擎
+
+### 6.5. 版本管理
+
+#### 6.5.1. SemVer
 
 Semantic Versioning Specification. 语义版本规范
 
@@ -296,11 +325,11 @@ Semantic Versioning Specification. 语义版本规范
 >
 > **`COPY FROM`** [semver/semver](https://github.com/semver/semver)
 
-#### 5.6.2. Git
+#### 6.5.2. Git
 
 > **`COPY FROM`**[Git教程 - By 廖雪峰](https://www.liaoxuefeng.com/wiki/0013739516305929606dd18361248578c67b8067c8c017b000)
 
-##### 5.6.2.1. 常用命令
+##### 6.5.2.1. 常用命令
 
 ```shell
 
@@ -310,7 +339,7 @@ git status
 git add .
 ```
 
-##### 5.6.2.2. 不常用命令
+##### 6.5.2.2. 不常用命令
 
 ```shell
 
@@ -320,7 +349,7 @@ git log --pretty=oneline
 git reflog
 ```
 
-##### 5.6.2.3. `git commit`
+##### 6.5.2.3. `git commit`
 
 > **`COPY FROM`** [git commit 规范指南](https://segmentfault.com/a/1190000009048911)
 
@@ -334,7 +363,7 @@ commitizen init cz-conventional-changelog --save --save-exact
 
 ```
 
-##### 5.6.2.4. 工作区、暂存区、本地仓库、远程仓库
+##### 6.5.2.4. 工作区、暂存区、本地仓库、远程仓库
 
 > **`COPY FROM`** [工作区和暂存区 - 廖雪峰的官方网站](https://www.liaoxuefeng.com/wiki/0013739516305929606dd18361248578c67b8067c8c017b000/0013745374151782eb658c5a5ca454eaa451661275886c6000)
 
@@ -369,7 +398,7 @@ Untracked files:
 - 使用 `git commit` 即将暂存区所有内容提交到当前分支的本地仓库
 - 使用 `git push` 即将本地仓库中变动内容推送到远程仓库中
 
-##### 5.6.2.5. 分支操作
+##### 6.5.2.5. 分支操作
 
 ```shell
 # 查看分支
@@ -391,7 +420,7 @@ git marge <name>
 git branch -d <name>
 ```
 
-##### 5.6.2.6. 自定义`Git`命令
+##### 6.5.2.6. 自定义`Git`命令
 
 - 自定义配置
 
@@ -431,23 +460,23 @@ git merge dev
 git push
 ```
 
-### 5.7. Maven
+### 6.6. Maven
 
-### 5.8. NPM
+### 6.7. NPM
 
-#### 5.8.1. `npm outdated`
+#### 6.7.1. `npm outdated`
 
-#### 5.8.2. `npm update`
+#### 6.7.2. `npm update`
 
-#### 5.8.3. `npm cache`
+#### 6.7.3. `npm cache`
 
-### 5.9. Yarn
+### 6.8. Yarn
 
-## 6. 工程化
+## 7. 工程化
 
-### 6.1. Docker
+### 7.1. Docker
 
-#### 6.1.1. docker命令
+#### 7.1.1. docker命令
 
 > **`COPY FROM`** [Docker run 命令 | 菜鸟教程](http://www.runoob.com/docker/docker-run-command.html)
 
@@ -473,7 +502,7 @@ docker ps
 docker ps -a
 ```
 
-#### 6.1.2. docker mysql
+#### 7.1.2. docker mysql
 
 - 安装并运行mysql
 
@@ -502,27 +531,27 @@ mysql> ALTER USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY 'root';
 mysql> FLUSH PRIVILEGES;
 ```
 
-### 6.2. 单元测试
+### 7.2. 单元测试
 
 > **`COPY FROM`** [全栈测试实战：用Jest测试Vue+Koa全栈应用](https://blog.csdn.net/itheima_Wujie/article/details/78566617)
 
-#### 6.2.1. Mocha
+#### 7.2.1. Mocha
 
-#### 6.2.2. Jest
+#### 7.2.2. Jest
 
 > **`COPY FROM`** [Async testing Koa with Jest](https://hackernoon.com/async-testing-koa-with-jest-1b6e84521b71)
 >
 > **`COPY FROM`** [A clear and concise introduction to testing Koa with Jest and Supertest](https://www.valentinog.com/blog/testing-api-koa-jest/)
 
-#### 6.2.3. SuperTest
+#### 7.2.3. SuperTest
 
-## 7. 开发语言
+## 8. 开发语言
 
-### 7.1. Java
+### 8.1. Java
 
-### 7.2. JavaScript
+### 8.2. JavaScript
 
-#### 7.2.1. 你所知道的JavaScript
+#### 8.2.1. 你所知道的JavaScript
 
 - sort
 
@@ -552,19 +581,19 @@ function compare(a, b) {
 
 `String` 型的排序使用`localeCompare`
 
-### 7.3. NodeJS
+### 8.3. NodeJS
 
-#### 7.3.1. Modules
+#### 8.3.1. Modules
 
 `NodeJS` 中 常使用的 `module` 库，见对应 `Git` 仓库
 
 > [./GitRepository.md](./GitRepository.md)
 
-#### 7.3.2. 生产问题
+#### 8.3.2. 生产问题
 
-##### 7.3.2.1. 内存泄漏
+##### 8.3.2.1. 内存泄漏
 
-##### 7.3.2.2. 文件编码问题
+##### 8.3.2.2. 文件编码问题
 
 **Where** ：因为`Node`的编码统一使用`UTF-8`，所以极少有可能遇到编码的问题，但是也非绝对，当上传、下载文件时，文件内部的编码一般不是`UTF-8`，导致`Node`文件流生成的`Buffer`对象时产生乱码。
 
@@ -613,27 +642,27 @@ function compare(a, b) {
   res.end(content);
 ```
 
-### 7.4. TypeScript
+### 8.4. TypeScript
 
-## 8. 数据库
+## 9. 数据库
 
-### 8.1. MySQL
+### 9.1. MySQL
 
-#### 8.1.1. 锁机制
+#### 9.1.1. 锁机制
 
 > **`COPY FROM`** [『浅入浅出』MySQL 和 InnoDB](https://draveness.me/mysql-innodb)
 
-### 8.2. Mongo
+### 9.2. Mongo
 
-#### 8.2.1. MongoDB
+#### 9.2.1. MongoDB
 
-##### 8.2.1.1. ObjectId Generator
+##### 9.2.1.1. ObjectId Generator
 
 > **`COPY FROM`** [Generating Globally Unique Identifiers for Use with MongoDB](https://www.mongodb.com/blog/post/generating-globally-unique-identifiers-for-use-with-mongodb)
 
-#### 8.2.2. Mongoose
+#### 9.2.2. Mongoose
 
-##### 8.2.2.1. `Schema`
+##### 9.2.2.1. `Schema`
 
 - 数组数据结构
 
@@ -651,13 +680,13 @@ const demo = new Schema({
 })
 ```
 
-##### 8.2.2.2. `find`
+##### 9.2.2.2. `find`
 
 - 查询结果的构造及解析
 
 > **`COPY FROM`** [Add a new property to Mongoose Document after fetch [duplicate]](https://stackoverflow.com/questions/31534534/add-a-new-property-to-mongoose-document-after-fetch)
 
-##### 8.2.2.3. `Aggregate`
+##### 9.2.2.3. `Aggregate`
 
 - 聚合查询中时间匹配查询
 
@@ -679,16 +708,16 @@ Model.aggregate([{ $match: { _id: new Object(id) } }]);
 
 ```
 
-### 8.3. ElasticSearch
+### 9.3. ElasticSearch
 
 > 见[./ElasticSearch.md](./elasticsearch)
 
-### 8.4. Spark
+### 9.4. Spark
 
-### 8.5. Hadoop
+### 9.5. Hadoop
 
-## 9. 解决方案
+## 10. 解决方案
 
-### 9.1. 电商系统
+### 10.1. 电商系统
 
 ========================
