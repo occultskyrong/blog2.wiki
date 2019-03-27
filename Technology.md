@@ -8,11 +8,19 @@
 - 系统化学习
 - 周期性总结
 
+### 1.1. 知其然，知其所以然
+
+- **What** ：是什么？这个技术点是什么，如何理解。
+- **Where** ：这个技术点可以应用到什么场景，引出这个技术点的问题或者错误。
+- **How** ：如何使用这个技术点？一步下一步的操作和使用。
+- **Why** ：为什么使用这个技术点解决这个问题？
+
 ## 2. 目录
 
 <!-- TOC depthFrom:2 -->
 
 - [1. 方法论](#1-方法论)
+    - [1.1. 知其然，知其所以然](#11-知其然知其所以然)
 - [2. 目录](#2-目录)
 - [3. 底层原理](#3-底层原理)
     - [3.1. 操作系统](#31-操作系统)
@@ -82,24 +90,33 @@
     - [8.2. JavaScript](#82-javascript)
         - [8.2.1. 你所知道的JavaScript](#821-你所知道的javascript)
     - [8.3. NodeJS](#83-nodejs)
-        - [8.3.1. Modules](#831-modules)
-        - [8.3.2. 生产问题](#832-生产问题)
-            - [8.3.2.1. 内存泄漏](#8321-内存泄漏)
-            - [8.3.2.2. 文件编码问题](#8322-文件编码问题)
+        - [8.3.1. 奇淫巧技/经典面试题](#831-奇淫巧技经典面试题)
+            - [8.3.1.1. 实现一个 `sleep` 函数](#8311-实现一个-sleep-函数)
+            - [8.3.1.2. 生成 `从0到n` 的数组](#8312-生成-从0到n-的数组)
+            - [8.3.1.3. 实现高阶函数](#8313-实现高阶函数)
+        - [8.3.2. Modules](#832-modules)
+        - [8.3.3. 生产问题](#833-生产问题)
+            - [8.3.3.1. 内存泄漏](#8331-内存泄漏)
+            - [8.3.3.2. 文件编码问题](#8332-文件编码问题)
     - [8.4. TypeScript](#84-typescript)
 - [9. 数据库](#9-数据库)
-    - [9.1. MySQL](#91-mysql)
-        - [9.1.1. 锁机制](#911-锁机制)
-    - [9.2. Mongo](#92-mongo)
-        - [9.2.1. MongoDB](#921-mongodb)
-            - [9.2.1.1. ObjectId Generator](#9211-objectid-generator)
-        - [9.2.2. Mongoose](#922-mongoose)
-            - [9.2.2.1. `Schema`](#9221-schema)
-            - [9.2.2.2. `find`](#9222-find)
-            - [9.2.2.3. `Aggregate`](#9223-aggregate)
-    - [9.3. ElasticSearch](#93-elasticsearch)
-    - [9.4. Spark](#94-spark)
-    - [9.5. Hadoop](#95-hadoop)
+    - [9.1. 调优方式](#91-调优方式)
+        - [9.1.1. 分库分表](#911-分库分表)
+        - [9.1.2. 读写分离](#912-读写分离)
+        - [9.1.3. 查询缓存](#913-查询缓存)
+    - [9.2. Redis](#92-redis)
+    - [9.3. MySQL](#93-mysql)
+        - [9.3.1. 锁机制](#931-锁机制)
+    - [9.4. Mongo](#94-mongo)
+        - [9.4.1. MongoDB](#941-mongodb)
+            - [9.4.1.1. ObjectId Generator](#9411-objectid-generator)
+        - [9.4.2. Mongoose](#942-mongoose)
+            - [9.4.2.1. `Schema`](#9421-schema)
+            - [9.4.2.2. `find`](#9422-find)
+            - [9.4.2.3. `Aggregate`](#9423-aggregate)
+    - [9.5. ElasticSearch](#95-elasticsearch)
+    - [9.6. Spark](#96-spark)
+    - [9.7. Hadoop](#97-hadoop)
 - [10. 解决方案](#10-解决方案)
     - [10.1. 电商系统](#101-电商系统)
 
@@ -583,17 +600,56 @@ function compare(a, b) {
 
 ### 8.3. NodeJS
 
-#### 8.3.1. Modules
+#### 8.3.1. 奇淫巧技/经典面试题
+
+##### 8.3.1.1. 实现一个 `sleep` 函数
+
+- `event loop`
+- `Promise`
+- 高阶函数
+
+```JavaScript
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve(), ms));
+}
+```
+
+##### 8.3.1.2. 生成 `从0到n` 的数组
+
+```JavaScript
+function generateArray(length) {
+  return Array.from({ length }).map((v, k) => k)
+}
+```
+
+##### 8.3.1.3. 实现高阶函数
+
+```JavaScript
+// 结果与调用
+function add ...
+add(4)(5) = 9
+add(6,4) = 10
+
+// 实现
+function add(...args) {
+  if (args.length === 1) {
+    return b => args[0] + b;
+  }
+  return args[0] + args[1];
+}
+```
+
+#### 8.3.2. Modules
 
 `NodeJS` 中 常使用的 `module` 库，见对应 `Git` 仓库
 
 > [./GitRepository.md](./GitRepository.md)
 
-#### 8.3.2. 生产问题
+#### 8.3.3. 生产问题
 
-##### 8.3.2.1. 内存泄漏
+##### 8.3.3.1. 内存泄漏
 
-##### 8.3.2.2. 文件编码问题
+##### 8.3.3.2. 文件编码问题
 
 **Where** ：因为`Node`的编码统一使用`UTF-8`，所以极少有可能遇到编码的问题，但是也非绝对，当上传、下载文件时，文件内部的编码一般不是`UTF-8`，导致`Node`文件流生成的`Buffer`对象时产生乱码。
 
@@ -646,23 +702,39 @@ function compare(a, b) {
 
 ## 9. 数据库
 
-### 9.1. MySQL
+### 9.1. 调优方式
 
-#### 9.1.1. 锁机制
+#### 9.1.1. 分库分表
+
+#### 9.1.2. 读写分离
+
+#### 9.1.3. 查询缓存
+
+### 9.2. Redis
+
+- `Set`
+    - **What** ：无序不重复数组
+    - **Where** ：校验某个元素是否已存在。
+    - **How** ：`SADD` 增加 不同的 `set` + 相同的 `member` ，返回1则说明不存在；否则说明存在。
+    - **Why** ：`set` 中的 `member` 具有唯一性；写入 `member` 时，如 `member` 不存在，则返回 `(integer) 1` ；否则返回 `(integer) 0`
+
+### 9.3. MySQL
+
+#### 9.3.1. 锁机制
 
 > **`COPY FROM`** [『浅入浅出』MySQL 和 InnoDB](https://draveness.me/mysql-innodb)
 
-### 9.2. Mongo
+### 9.4. Mongo
 
-#### 9.2.1. MongoDB
+#### 9.4.1. MongoDB
 
-##### 9.2.1.1. ObjectId Generator
+##### 9.4.1.1. ObjectId Generator
 
 > **`COPY FROM`** [Generating Globally Unique Identifiers for Use with MongoDB](https://www.mongodb.com/blog/post/generating-globally-unique-identifiers-for-use-with-mongodb)
 
-#### 9.2.2. Mongoose
+#### 9.4.2. Mongoose
 
-##### 9.2.2.1. `Schema`
+##### 9.4.2.1. `Schema`
 
 - 数组数据结构
 
@@ -680,13 +752,13 @@ const demo = new Schema({
 })
 ```
 
-##### 9.2.2.2. `find`
+##### 9.4.2.2. `find`
 
 - 查询结果的构造及解析
 
 > **`COPY FROM`** [Add a new property to Mongoose Document after fetch [duplicate]](https://stackoverflow.com/questions/31534534/add-a-new-property-to-mongoose-document-after-fetch)
 
-##### 9.2.2.3. `Aggregate`
+##### 9.4.2.3. `Aggregate`
 
 - 聚合查询中时间匹配查询
 
@@ -708,13 +780,13 @@ Model.aggregate([{ $match: { _id: new Object(id) } }]);
 
 ```
 
-### 9.3. ElasticSearch
+### 9.5. ElasticSearch
 
 > 见[./ElasticSearch.md](./elasticsearch)
 
-### 9.4. Spark
+### 9.6. Spark
 
-### 9.5. Hadoop
+### 9.7. Hadoop
 
 ## 10. 解决方案
 
