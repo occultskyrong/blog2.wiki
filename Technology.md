@@ -17,7 +17,7 @@
 
 ## 2. 目录
 
-<!-- TOC depthFrom:2 -->
+<!-- TOC depthFrom:2 depthTo:5 -->
 
 - [1. 方法论](#1-方法论)
     - [1.1. 知其然，知其所以然](#11-知其然知其所以然)
@@ -44,9 +44,13 @@
     - [4.2. 架构](#42-架构)
         - [4.2.1. Remote Procedure Calls](#421-remote-procedure-calls)
     - [4.3. 算法](#43-算法)
-        - [4.3.1. `MapReduce`](#431-mapreduce)
-        - [4.3.2. `Bit-map`](#432-bit-map)
-        - [4.3.3. `Bloom Filter`](#433-bloom-filter)
+        - [4.3.1. 复杂度](#431-复杂度)
+            - [4.3.1.1. 时间复杂度](#4311-时间复杂度)
+            - [4.3.1.2. 空间复杂度](#4312-空间复杂度)
+        - [4.3.2. `MapReduce`](#432-mapreduce)
+        - [4.3.3. `Bit-map`](#433-bit-map)
+        - [4.3.4. `Bloom Filter`](#434-bloom-filter)
+        - [4.3.5. 快速排序算法](#435-快速排序算法)
     - [4.4. 各种锁机制](#44-各种锁机制)
         - [4.4.1. 乐观锁](#441-乐观锁)
         - [4.4.2. 悲观锁](#442-悲观锁)
@@ -85,19 +89,25 @@
         - [7.2.1. Mocha](#721-mocha)
         - [7.2.2. Jest](#722-jest)
         - [7.2.3. SuperTest](#723-supertest)
+    - [7.3. 前端工程化](#73-前端工程化)
+        - [7.3.1. `webpack`](#731-webpack)
+        - [7.3.2. `gulp`](#732-gulp)
+        - [7.3.3. `grunt`](#733-grunt)
 - [8. 开发语言](#8-开发语言)
     - [8.1. Java](#81-java)
     - [8.2. JavaScript](#82-javascript)
-        - [8.2.1. 你所知道的JavaScript](#821-你所知道的javascript)
+        - [8.2.1. JavaScript 源码阅读](#821-javascript-源码阅读)
+            - [8.2.1.1. `sort`](#8211-sort)
     - [8.3. NodeJS](#83-nodejs)
-        - [8.3.1. 奇淫巧技/经典面试题](#831-奇淫巧技经典面试题)
-            - [8.3.1.1. 实现一个 `sleep` 函数](#8311-实现一个-sleep-函数)
-            - [8.3.1.2. 生成 `从0到n` 的数组](#8312-生成-从0到n-的数组)
-            - [8.3.1.3. 实现高阶函数](#8313-实现高阶函数)
-        - [8.3.2. Modules](#832-modules)
-        - [8.3.3. 生产问题](#833-生产问题)
-            - [8.3.3.1. 内存泄漏](#8331-内存泄漏)
-            - [8.3.3.2. 文件编码问题](#8332-文件编码问题)
+        - [8.3.1. 奇淫巧技](#831-奇淫巧技)
+        - [8.3.2. 经典面试题](#832-经典面试题)
+            - [8.3.2.1. 实现一个 `sleep` 函数](#8321-实现一个-sleep-函数)
+            - [8.3.2.2. 生成 `从0到n` 的数组](#8322-生成-从0到n-的数组)
+            - [8.3.2.3. 实现高阶函数](#8323-实现高阶函数)
+        - [8.3.3. Modules](#833-modules)
+        - [8.3.4. 生产问题](#834-生产问题)
+            - [8.3.4.1. 内存泄漏](#8341-内存泄漏)
+            - [8.3.4.2. 文件编码问题](#8342-文件编码问题)
     - [8.4. TypeScript](#84-typescript)
 - [9. 数据库](#9-数据库)
     - [9.1. 调优方式](#91-调优方式)
@@ -283,15 +293,21 @@ source ~/.zshrc
 
 ### 4.3. 算法
 
-#### 4.3.1. `MapReduce`
+#### 4.3.1. 复杂度
+
+##### 4.3.1.1. 时间复杂度
+
+##### 4.3.1.2. 空间复杂度
+
+#### 4.3.2. `MapReduce`
 
 > **`COPY FROM`** [MapReduce: Simplified Data Processing on Large Clusters](https://ai.google/research/pubs/pub62)
 >
 > **`COPY FROM`** [[翻译]MapReduce: Simplified Data Processing on Large Clusters](https://www.cnblogs.com/fuzhe1989/p/3413457.html)
 
-#### 4.3.2. `Bit-map`
+#### 4.3.3. `Bit-map`
 
-#### 4.3.3. `Bloom Filter`
+#### 4.3.4. `Bloom Filter`
 
 布隆过滤器，见 `吴军《数学之美》-- 第23章　布隆过滤器`
 
@@ -299,6 +315,10 @@ source ~/.zshrc
 - **Where** : 在较大数量的集合中确定某个值是否存在
 - **How** ：
 - **Why** ：
+
+#### 4.3.5. 快速排序算法
+
+
 
 ### 4.4. 各种锁机制
 
@@ -562,26 +582,52 @@ mysql> FLUSH PRIVILEGES;
 
 #### 7.2.3. SuperTest
 
+### 7.3. 前端工程化
+
+#### 7.3.1. `webpack`
+
+#### 7.3.2. `gulp`
+
+#### 7.3.3. `grunt`
+
 ## 8. 开发语言
 
 ### 8.1. Java
 
 ### 8.2. JavaScript
 
-#### 8.2.1. 你所知道的JavaScript
+#### 8.2.1. JavaScript 源码阅读
 
-- sort
+##### 8.2.1.1. `sort`
+
+- **How**
 
 > **`COPY FROM`** [Array.prototype.sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort)
->
-> arr.sort([compareFunction])
->
-> - If compareFunction is not supplied, all non-undefined array elements are sorted by converting them to strings and comparing strings in UTF-16 code units order.
-> - For example, "banana" comes before "cherry".
-> - In a numeric sort, 9 comes before 80, but because numbers are converted to strings, "80" comes before "9" in Unicode order.
-> - All undefined elements are sorted to the end of the array.
 
-`compareFunction`的返回值限定为`1、-1、0`
+`arr.sort([compareFunction])`
+
+> If compareFunction is not supplied, all non-undefined array elements are sorted by converting them to strings and comparing strings in UTF-16 code units order.
+
+如果没有指明 `compareFunction` 方法，所有 `非undefined` 元素会先转换成 `String` 型数据，然后按照 `UTF-16` 字符集进行排序。
+
+> For example, "banana" comes before "cherry". In a numeric sort, 9 comes before 80, but because numbers are converted to strings, "80" comes before "9" in Unicode order.
+
+例如，`banana` 在 `cherry`之前。当数字按由小到大排序时，9 出现在 80 之前，但因为（没有指明 compareFunction），比较的数字会先被转换为字符串，所以在Unicode顺序上 "80" 要比 "9" 要靠前。
+
+> All undefined elements are sorted to the end of the array.
+
+所有 `undefined` 元素会放在数组的最后。
+
+```JavaScript
+// 例如
+[4, undefined, 3, 41, 42, undefined, 21, 5, 1, 23].sort();
+// 结果：
+[1, 21, 23, 3, 4, 41, 42, 5, undefined, undefined]
+```
+
+- 排序的回调函数
+
+`compareFunction`的返回值限定为 `Number` 类型的数字`[-1,0,1]` 来确定是否需要交换顺序，
 
 ```JavaScript
 function compare(a, b) {
@@ -596,13 +642,32 @@ function compare(a, b) {
 }
 ```
 
-`String` 型的排序使用`localeCompare`
+- `String` 型的排序使用`localeCompare`
+
+```JavaScript
+const items = ['réservé', 'premier', 'cliché', 'communiqué', 'café', 'adieu'];
+items.sort(function (a, b) {
+  return a.localeCompare(b);
+});
+// items is ['adieu', 'café', 'cliché', 'communiqué', 'premier', 'réservé']
+```
+
+- **What**
+
+> - **`COPY FROM`** [V8引擎的 `sort` 源码](https://github.com/v8/v8/blob/ad82a40509c5b5b4680d4299c8f08d6c6d31af3c/src/js/array.js#L710)
+> - **`COPY FROM`** [[译] V8引擎中的排序](https://zhuanlan.zhihu.com/p/55338902)
+>
+> For short (length <= 22) arrays, insertion sort is used for efficiency.
+
+在长度小于22位的数组中使用 `插入法` 排序；大于22位数组，使用 `快速排序法`，并拆分为小数组。
 
 ### 8.3. NodeJS
 
-#### 8.3.1. 奇淫巧技/经典面试题
+#### 8.3.1. 奇淫巧技
 
-##### 8.3.1.1. 实现一个 `sleep` 函数
+#### 8.3.2. 经典面试题
+
+##### 8.3.2.1. 实现一个 `sleep` 函数
 
 - `event loop`
 - `Promise`
@@ -614,7 +679,7 @@ function sleep(ms) {
 }
 ```
 
-##### 8.3.1.2. 生成 `从0到n` 的数组
+##### 8.3.2.2. 生成 `从0到n` 的数组
 
 ```JavaScript
 function generateArray(length) {
@@ -622,7 +687,7 @@ function generateArray(length) {
 }
 ```
 
-##### 8.3.1.3. 实现高阶函数
+##### 8.3.2.3. 实现高阶函数
 
 ```JavaScript
 // 结果与调用
@@ -639,17 +704,17 @@ function add(...args) {
 }
 ```
 
-#### 8.3.2. Modules
+#### 8.3.3. Modules
 
 `NodeJS` 中 常使用的 `module` 库，见对应 `Git` 仓库
 
 > [./GitRepository.md](./GitRepository.md)
 
-#### 8.3.3. 生产问题
+#### 8.3.4. 生产问题
 
-##### 8.3.3.1. 内存泄漏
+##### 8.3.4.1. 内存泄漏
 
-##### 8.3.3.2. 文件编码问题
+##### 8.3.4.2. 文件编码问题
 
 **Where** ：因为`Node`的编码统一使用`UTF-8`，所以极少有可能遇到编码的问题，但是也非绝对，当上传、下载文件时，文件内部的编码一般不是`UTF-8`，导致`Node`文件流生成的`Buffer`对象时产生乱码。
 
