@@ -50,7 +50,10 @@
         - [4.3.2. `MapReduce`](#432-mapreduce)
         - [4.3.3. `Bit-map`](#433-bit-map)
         - [4.3.4. `Bloom Filter`](#434-bloom-filter)
-        - [4.3.5. 快速排序算法](#435-快速排序算法)
+        - [4.3.5. 排序算法](#435-排序算法)
+            - [4.3.5.1. 冒泡法](#4351-冒泡法)
+            - [4.3.5.2. 插入法](#4352-插入法)
+            - [4.3.5.3. 快速排序](#4353-快速排序)
     - [4.4. 各种锁机制](#44-各种锁机制)
         - [4.4.1. 乐观锁](#441-乐观锁)
         - [4.4.2. 悲观锁](#442-悲观锁)
@@ -62,12 +65,17 @@
     - [5.2. 高并发](#52-高并发)
         - [5.2.1. 消息队列](#521-消息队列)
 - [6. 应用工具](#6-应用工具)
-    - [6.1. ZooKeeper](#61-zookeeper)
-    - [6.2. K8S](#62-k8s)
-    - [6.3. Kafka](#63-kafka)
-    - [6.4. 规则引擎](#64-规则引擎)
+    - [6.1. 运维工具](#61-运维工具)
+        - [6.1.1. `Grafana`](#611-grafana)
+    - [6.2. 微服务](#62-微服务)
+        - [6.2.1. `ZooKeeper`](#621-zookeeper)
+        - [6.2.2. `Kafka`](#622-kafka)
+        - [6.2.3. `K8S`](#623-k8s)
+    - [6.3. 架构](#63-架构)
+        - [6.3.1. 规则引擎](#631-规则引擎)
+    - [6.4. 项目管理](#64-项目管理)
     - [6.5. 版本管理](#65-版本管理)
-        - [6.5.1. SemVer](#651-semver)
+        - [6.5.1. `SemVer`](#651-semver)
         - [6.5.2. Git](#652-git)
             - [6.5.2.1. 常用命令](#6521-常用命令)
             - [6.5.2.2. 不常用命令](#6522-不常用命令)
@@ -75,28 +83,30 @@
             - [6.5.2.4. 工作区、暂存区、本地仓库、远程仓库](#6524-工作区暂存区本地仓库远程仓库)
             - [6.5.2.5. 分支操作](#6525-分支操作)
             - [6.5.2.6. 自定义`Git`命令](#6526-自定义git命令)
-    - [6.6. Maven](#66-maven)
-    - [6.7. NPM](#67-npm)
+        - [6.5.3. `GitHub`](#653-github)
+            - [6.5.3.1. `Github` 搜索](#6531-github-搜索)
+    - [6.6. `Maven`](#66-maven)
+    - [6.7. `NPM`](#67-npm)
         - [6.7.1. `npm outdated`](#671-npm-outdated)
         - [6.7.2. `npm update`](#672-npm-update)
         - [6.7.3. `npm cache`](#673-npm-cache)
-    - [6.8. Yarn](#68-yarn)
+    - [6.8. `Yarn`](#68-yarn)
 - [7. 工程化](#7-工程化)
-    - [7.1. Docker](#71-docker)
-        - [7.1.1. docker命令](#711-docker命令)
-        - [7.1.2. docker mysql](#712-docker-mysql)
+    - [7.1. `Docker`](#71-docker)
+        - [7.1.1. `docker`命令](#711-docker命令)
+        - [7.1.2. `docker mysql`](#712-docker-mysql)
     - [7.2. 单元测试](#72-单元测试)
-        - [7.2.1. Mocha](#721-mocha)
-        - [7.2.2. Jest](#722-jest)
-        - [7.2.3. SuperTest](#723-supertest)
+        - [7.2.1. `Mocha`](#721-mocha)
+        - [7.2.2. `Jest`](#722-jest)
+        - [7.2.3. `SuperTest`](#723-supertest)
     - [7.3. 前端工程化](#73-前端工程化)
         - [7.3.1. `webpack`](#731-webpack)
         - [7.3.2. `gulp`](#732-gulp)
         - [7.3.3. `grunt`](#733-grunt)
 - [8. 开发语言](#8-开发语言)
-    - [8.1. Java](#81-java)
-    - [8.2. JavaScript](#82-javascript)
-        - [8.2.1. JavaScript 源码阅读](#821-javascript-源码阅读)
+    - [8.1. `Java`](#81-java)
+    - [8.2. `JavaScript`](#82-javascript)
+        - [8.2.1. `JavaScript` 源码阅读](#821-javascript-源码阅读)
             - [8.2.1.1. `sort`](#8211-sort)
     - [8.3. NodeJS](#83-nodejs)
         - [8.3.1. 奇淫巧技](#831-奇淫巧技)
@@ -212,8 +222,8 @@ chmod a+x filename
         - 最大下载速度：`-s x`，如 `-s 1024`，即最大速度为 `1024bytes/s`
     - 参考：
 
-    > [Linux下载工具wget和axel简介](https://www.kafan.cn/edu/6141522.html)
-    > [Linux命令大全 » 网络管理 » axel](http://man.linuxde.net/axel)
+    > **`COPY FROM`** [Linux下载工具wget和axel简介](https://www.kafan.cn/edu/6141522.html)
+    > **`COPY FROM`** [Linux命令大全 » 网络管理 » axel](http://man.linuxde.net/axel)
 
 - `free`
 - `ls`
@@ -316,9 +326,41 @@ source ~/.zshrc
 - **How** ：
 - **Why** ：
 
-#### 4.3.5. 快速排序算法
+#### 4.3.5. 排序算法
 
+##### 4.3.5.1. 冒泡法
 
+##### 4.3.5.2. 插入法
+
+##### 4.3.5.3. 快速排序
+
+取中间值，左小右大，递归左右
+
+```JavaScript
+/**
+ * 快速排序
+ */
+const QuickSort = (array) => {
+  if (array.length <= 1) { return array; } // 数组长度≤1，则直接返回
+  const middleIndex = Math.floor(array.length / 2); // 找到中间位置
+  const middleNumber = array[middleIndex]; // 中间位置值大小
+  const leftArray = []; // 左边数组
+  const rightArray = []; // 右边数组
+  // 循环数组，判断是否大于中间值，大于放右边，否则放左边
+  for (let i = 0; i < array.length; i++) {
+    if (i !== middleIndex) {
+      const val = array[i]; // 当前位置值
+      if (val > middleNumber) { // 大于放右边
+        rightArray.push(val)
+      } else { // 否则放左边
+        leftArray.push(val);
+      }
+    }
+  }
+  // 左、右数组排序后合并
+  return QuickSort(leftArray).concat([middleNumber], QuickSort(rightArray));
+};
+```
 
 ### 4.4. 各种锁机制
 
@@ -344,17 +386,33 @@ source ~/.zshrc
 
 ## 6. 应用工具
 
-### 6.1. ZooKeeper
+### 6.1. 运维工具
 
-### 6.2. K8S
+#### 6.1.1. `Grafana`
 
-### 6.3. Kafka
+- **What** ：一个数据可视化平台
+- **Where** ： 解决Kibana需要购买license才能开启权限；解决es-head无权限
+- **How**
+  
+> **`REFERENCE`** [Grafana » Labs » Configuration](http://docs.grafana.org/installation/configuration/)
 
-### 6.4. 规则引擎
+### 6.2. 微服务
+
+#### 6.2.1. `ZooKeeper`
+
+#### 6.2.2. `Kafka`
+
+#### 6.2.3. `K8S`
+
+### 6.3. 架构
+
+#### 6.3.1. 规则引擎
+
+### 6.4. 项目管理
 
 ### 6.5. 版本管理
 
-#### 6.5.1. SemVer
+#### 6.5.1. `SemVer`
 
 Semantic Versioning Specification. 语义版本规范
 
@@ -497,9 +555,27 @@ git merge dev
 git push
 ```
 
-### 6.6. Maven
+#### 6.5.3. `GitHub`
 
-### 6.7. NPM
+##### 6.5.3.1. `Github` 搜索
+
+Github 基于 ElasticSearch ，所以支持 ES 的 [Elasticsearch Reference » Search APIs » URI Search](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-uri-request.html)
+
+> **`COPY FROM`** [Github Search](https://github.com/search)
+
+| This search                        | Finds repositories with…                                  |
+| :--------------------------------- | :-------------------------------------------------------- |
+| `cat stars:>100`                   | Find cat repositories with greater than 100 stars.        |
+| `user:defunkt`                     | Get all repositories from the user defunkt.               |
+| `tom location:"San Francisco, CA"` | Find all tom users in "San Francisco, CA".                |
+| `join extension:coffee`            | Find all instances of join in code with coffee extension. |
+| `NOT cat`                          | Excludes all results containing cat.                      |
+
+例如：查询 stars 数量大于50000的仓库 [`https://github.com/search?q=stars:>50000`](https://github.com/search?q=stars%3A%3E50000)
+
+### 6.6. `Maven`
+
+### 6.7. `NPM`
 
 #### 6.7.1. `npm outdated`
 
@@ -507,13 +583,13 @@ git push
 
 #### 6.7.3. `npm cache`
 
-### 6.8. Yarn
+### 6.8. `Yarn`
 
 ## 7. 工程化
 
-### 7.1. Docker
+### 7.1. `Docker`
 
-#### 7.1.1. docker命令
+#### 7.1.1. `docker`命令
 
 > **`COPY FROM`** [Docker run 命令 | 菜鸟教程](http://www.runoob.com/docker/docker-run-command.html)
 
@@ -539,7 +615,7 @@ docker ps
 docker ps -a
 ```
 
-#### 7.1.2. docker mysql
+#### 7.1.2. `docker mysql`
 
 - 安装并运行mysql
 
@@ -572,15 +648,15 @@ mysql> FLUSH PRIVILEGES;
 
 > **`COPY FROM`** [全栈测试实战：用Jest测试Vue+Koa全栈应用](https://blog.csdn.net/itheima_Wujie/article/details/78566617)
 
-#### 7.2.1. Mocha
+#### 7.2.1. `Mocha`
 
-#### 7.2.2. Jest
+#### 7.2.2. `Jest`
 
 > **`COPY FROM`** [Async testing Koa with Jest](https://hackernoon.com/async-testing-koa-with-jest-1b6e84521b71)
 >
 > **`COPY FROM`** [A clear and concise introduction to testing Koa with Jest and Supertest](https://www.valentinog.com/blog/testing-api-koa-jest/)
 
-#### 7.2.3. SuperTest
+#### 7.2.3. `SuperTest`
 
 ### 7.3. 前端工程化
 
@@ -592,11 +668,11 @@ mysql> FLUSH PRIVILEGES;
 
 ## 8. 开发语言
 
-### 8.1. Java
+### 8.1. `Java`
 
-### 8.2. JavaScript
+### 8.2. `JavaScript`
 
-#### 8.2.1. JavaScript 源码阅读
+#### 8.2.1. `JavaScript` 源码阅读
 
 ##### 8.2.1.1. `sort`
 
@@ -656,10 +732,26 @@ items.sort(function (a, b) {
 
 > - **`COPY FROM`** [V8引擎的 `sort` 源码](https://github.com/v8/v8/blob/ad82a40509c5b5b4680d4299c8f08d6c6d31af3c/src/js/array.js#L710)
 > - **`COPY FROM`** [[译] V8引擎中的排序](https://zhuanlan.zhihu.com/p/55338902)
->
-> For short (length <= 22) arrays, insertion sort is used for efficiency.
 
-在长度小于22位的数组中使用 `插入法` 排序；大于22位数组，使用 `快速排序法`，并拆分为小数组。
+在长度小于10位的数组中使用 `插入法` 排序；
+大于10位数组，使用 `快速排序法`，并拆分为小数组，如果小数组长度小于10位，继续使用插入法排序。
+大于1000位数组，使用`快速排序法`，但会根据中间点切分开，分成小数组再次排序
+
+```JavaScript
+// Insertion sort is faster for short arrays.
+if (to - from <= 10) {
+  InsertionSort(a, from, to);
+  return;
+}
+if (to - from > 1000) {
+  third_index = GetThirdIndex(a, from, to);
+} else {
+  third_index = from + ((to - from) >> 1);
+}
+```
+
+> **`REFERENCE`** [JS-数组sort方法用的是哪种排序算法](https://www.jianshu.com/p/0ddbc3c8f683)
+> **`REFERENCE`** [JS 数组操作之源码分析](https://www.jianshu.com/p/c19ba1ed52a0)
 
 ### 8.3. NodeJS
 
@@ -708,7 +800,7 @@ function add(...args) {
 
 `NodeJS` 中 常使用的 `module` 库，见对应 `Git` 仓库
 
-> [./GitRepository.md](./GitRepository.md)
+> **`@See`** [./GitRepository.md](./GitRepository.md)
 
 #### 8.3.4. 生产问题
 
