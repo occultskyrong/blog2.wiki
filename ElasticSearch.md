@@ -2,60 +2,68 @@
 
 # 目录
 
-<!-- TOC depthFrom:2 -->
+<!-- TOC depthFrom:2 depthTo:5 -->
 
 - [1. 概述](#1-概述)
-    - [1.1. 环境说明](#11-环境说明)
-    - [1.2. 认知与说明](#12-认知与说明)
-        - [1.2.1. `ElasticSearch`与`Elastic Stack`](#121-elasticsearch与elastic-stack)
-        - [1.2.2. 我在干什么？](#122-我在干什么)
-        - [1.2.3. 其他](#123-其他)
-    - [1.3. 中英文对照](#13-中英文对照)
-    - [1.4. 特性](#14-特性)
+  - [1.1. 环境说明](#11-环境说明)
+  - [1.2. 认知与说明](#12-认知与说明)
+    - [1.2.1. `ElasticSearch`与`Elastic Stack`](#121-elasticsearch与elastic-stack)
+    - [1.2.2. 我在干什么？](#122-我在干什么)
+    - [1.2.3. 其他](#123-其他)
+  - [1.3. 中英文对照](#13-中英文对照)
+  - [1.4. 特性](#14-特性)
 - [2. 集群](#2-集群)
-    - [2.1. 集群](#21-集群)
-    - [2.2. 节点](#22-节点)
-    - [2.3. 内存管理](#23-内存管理)
-        - [2.3.1. 堆内存，Heap Memory](#231-堆内存heap-memory)
-            - [2.3.1.1. 大小和交换](#2311-大小和交换)
-            - [2.3.1.2. 分类](#2312-分类)
-        - [2.3.2. 非堆内存](#232-非堆内存)
-        - [2.3.3. 参考文章](#233-参考文章)
-    - [2.4. 高可用](#24-高可用)
-    - [2.5. 客户端](#25-客户端)
+  - [2.1. 集群](#21-集群)
+  - [2.2. 节点](#22-节点)
+  - [2.3. 内存管理](#23-内存管理)
+    - [2.3.1. 堆内存，Heap Memory](#231-堆内存heap-memory)
+      - [2.3.1.1. 大小和交换](#2311-大小和交换)
+      - [2.3.1.2. 分类](#2312-分类)
+    - [2.3.2. 非堆内存](#232-非堆内存)
+    - [2.3.3. 参考文章](#233-参考文章)
+  - [2.4. 高可用](#24-高可用)
+  - [2.5. 客户端](#25-客户端)
 - [3. `API`](#3-api)
-    - [3.1. 通用信息](#31-通用信息)
-        - [3.1.1. 参数列表](#311-参数列表)
-    - [3.2. `cat APIs`](#32-cat-apis)
-        - [3.2.1. 通用参数](#321-通用参数)
-    - [3.3. `Indices APIs`](#33-indices-apis)
-    - [3.4. `Document APIs`](#34-document-apis)
-        - [3.4.1. `reindex`](#341-reindex)
-    - [3.5. `Search APIs`](#35-search-apis)
+  - [3.1. 通用信息](#31-通用信息)
+    - [3.1.1. 参数列表](#311-参数列表)
+      - [3.1.1.1. 通用配置](#3111-通用配置)
+  - [3.2. `cat APIs`](#32-cat-apis)
+    - [3.2.1. 通用参数](#321-通用参数)
+  - [3.3. `cat nodes`](#33-cat-nodes)
+    - [3.3.1. `Columns`](#331-columns)
+  - [3.4. `Indices APIs`](#34-indices-apis)
+  - [3.5. `Document APIs`](#35-document-apis)
+    - [3.5.1. `reindex`](#351-reindex)
+  - [3.6. `Search APIs`](#36-search-apis)
 - [4. 数据结构](#4-数据结构)
-    - [4.1. `Index`](#41-index)
-        - [4.1.1. 原理](#411-原理)
-        - [4.1.2. `alias`](#412-alias)
-        - [4.1.3. `setting`](#413-setting)
-    - [4.2. `Mapping`](#42-mapping)
-        - [4.2.1. `type`](#421-type)
-        - [4.2.2. `Field datatypes`](#422-field-datatypes)
-    - [4.3. `Meta-Fields`](#43-meta-fields)
-    - [4.4. `Mapping parameters`](#44-mapping-parameters)
-    - [4.5. `Analysis`](#45-analysis)
+  - [4.1. `Index`](#41-index)
+    - [4.1.1. 原理](#411-原理)
+    - [4.1.2. `alias`](#412-alias)
+    - [4.1.3. `setting`](#413-setting)
+  - [4.2. `Mapping`](#42-mapping)
+    - [4.2.1. `type`](#421-type)
+    - [4.2.2. `Field datatypes`](#422-field-datatypes)
+  - [4.3. `Meta-Fields`](#43-meta-fields)
+  - [4.4. `Mapping parameters`](#44-mapping-parameters)
+  - [4.5. `Analysis`](#45-analysis)
 - [5. 数据查询与聚合](#5-数据查询与聚合)
-    - [5.1. `Query DSL`](#51-query-dsl)
-    - [5.2. `Search`](#52-search)
-        - [5.2.1. `score`](#521-score)
-        - [5.2.2. `match`与`term`](#522-match与term)
-        - [5.2.3. `from`+`size`](#523-fromsize)
-        - [5.2.4. `Highlighting`](#524-highlighting)
-    - [5.3. `Query`](#53-query)
-        - [5.3.1. `scroll query`](#531-scroll-query)
-        - [5.3.2. `geo queries`](#532-geo-queries)
-    - [5.4. `Suggesters`](#54-suggesters)
-    - [5.5. `Aggregates`](#55-aggregates)
+  - [5.1. `Query DSL`](#51-query-dsl)
+  - [5.2. `Search`](#52-search)
+    - [5.2.1. `score`](#521-score)
+    - [5.2.2. `match`与`term`](#522-match与term)
+    - [5.2.3. `from`+`size`](#523-fromsize)
+    - [5.2.4. `Highlighting`](#524-highlighting)
+  - [5.3. `Query`](#53-query)
+    - [5.3.1. `scroll query`](#531-scroll-query)
+    - [5.3.2. `geo queries`](#532-geo-queries)
+  - [5.4. `Suggesters`](#54-suggesters)
+  - [5.5. `Aggregates`](#55-aggregates)
 - [6. 解决方案](#6-解决方案)
+  - [6.1. 工具](#61-工具)
+    - [6.1.1. 数据同步](#611-数据同步)
+      - [6.1.1.1. `MongoDB-to-ES`](#6111-mongodb-to-es)
+    - [6.1.2. 基准测试](#612-基准测试)
+      - [6.1.2.1. `esrally`](#6121-esrally)
 - [7. 参考文献](#7-参考文献)
 
 <!-- /TOC -->
@@ -229,7 +237,7 @@ top
 - `&pretty` 使用 `json` 格式化展示数据
 - `-H "Accept: application/json"` 接收`form`参数传值
 
-##### 通用配置
+##### 3.1.1.1. 通用配置
 
 > [Elasticsearch » API Conventions » Common options][]
 
@@ -261,16 +269,16 @@ top
 | Response format | `format`          | `format=text/json/smile/yaml/cbor` 返回数据的展示格式 |
 | Sort            | `s`               | `s=column1:desc,column2:asc` 设置排序列               |
 
-### `cat nodes`
+### 3.3. `cat nodes`
 
 > [Elasticsearch Reference » cat APIs » cat nodes][]
 
-#### `Columns`
+#### 3.3.1. `Columns`
 
 > 见 catNodesColumns.md
 
 
-### 3.3. `Indices APIs`
+### 3.4. `Indices APIs`
 
 索引级API，主要用于操作索引相关。诸如：创建、删除、更新、关闭/打开索引等。
 
@@ -289,9 +297,9 @@ POST /index-name/_close
 POST /index-name/_open
 ```
 
-### 3.4. `Document APIs`
+### 3.5. `Document APIs`
 
-#### 3.4.1. `reindex`
+#### 3.5.1. `reindex`
 
 - 根据源数据中`@timestamp`重建索引到对应时间下；当然，需要事先使用`index template`创建对应模板
 
@@ -322,7 +330,7 @@ POST /index-name/_open
 };
 ```
 
-### 3.5. `Search APIs`
+### 3.6. `Search APIs`
 
 ## 4. 数据结构
 
@@ -416,6 +424,38 @@ POST /index-name/_open
 - [子查询、交叉维度聚合：Elasticsearch Reference [6.1] » Aggregations » Bucket Aggregations » Children Aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-bucket-children-aggregation.html)
 
 ## 6. 解决方案
+
+### 6.1. 工具
+
+#### 6.1.1. 数据同步
+
+##### 6.1.1.1. `MongoDB-to-ES`
+
+###### `logstash-input-mongodb`
+
+> [phutchins/logstash-input-mongodb](https://github.com/phutchins/logstash-input-mongodb)
+
+目前状态：`Latest commit 097cc9b  on 4 May 2017`。
+
+###### `logstash-input-jdbc`
+
+###### `oplog`
+
+###### `mongo-connector`
+
+> [yougov/mongo-connector](https://github.com/yougov/mongo-connector)
+
+#### 6.1.2. 基准测试
+
+##### 6.1.2.1. `esrally`
+
+> [GitHub - elastic/rally](https://github.com/elastic/rally)
+> **`COPY FROM`** [Elasticsearch 压测方案之 esrally 简介](https://segmentfault.com/a/1190000011174694?utm_source=tag-newest)
+
+```bash
+pip3 install esrally
+esrally --distribution-version=6.4.0
+```
 
 ## 7. 参考文献
 

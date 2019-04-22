@@ -20,149 +20,161 @@
 <!-- TOC depthFrom:2 depthTo:5 -->
 
 - [1. 方法论](#1-方法论)
-    - [1.1. 知其然，知其所以然](#11-知其然知其所以然)
+  - [1.1. 知其然，知其所以然](#11-知其然知其所以然)
 - [2. 目录](#2-目录)
 - [3. 底层原理](#3-底层原理)
-    - [3.1. 操作系统](#31-操作系统)
-    - [3.2. Linux](#32-linux)
-        - [3.2.1. 操作系统](#321-操作系统)
-            - [3.2.1.1. CentOS](#3211-centos)
-            - [3.2.1.2. Mac OS](#3212-mac-os)
-            - [3.2.1.3. Ubuntu](#3213-ubuntu)
-        - [3.2.2. 文件系统](#322-文件系统)
-            - [3.2.2.1. 文件权限](#3221-文件权限)
-            - [3.2.2.2. Linux下各文件夹功能](#3222-linux下各文件夹功能)
-        - [3.2.3. Shell命令](#323-shell命令)
-            - [3.2.3.1. 工具命令](#3231-工具命令)
-            - [3.2.3.2. 实用命令](#3232-实用命令)
-            - [3.2.3.3. 自定义命令](#3233-自定义命令)
-    - [3.3. Http协议](#33-http协议)
-        - [3.3.1. Header](#331-header)
-    - [3.4. JVM](#34-jvm)
+  - [3.1. 操作系统原理](#31-操作系统原理)
+  - [3.2. `Linux`](#32-linux)
+    - [3.2.1. 操作系统](#321-操作系统)
+      - [3.2.1.1. `CentOS`](#3211-centos)
+      - [3.2.1.2. `Mac OS`](#3212-mac-os)
+      - [3.2.1.3. `Ubuntu`](#3213-ubuntu)
+    - [3.2.2. 文件系统](#322-文件系统)
+      - [3.2.2.1. 文件权限](#3221-文件权限)
+      - [3.2.2.2. Linux下各文件夹功能](#3222-linux下各文件夹功能)
+    - [3.2.3. Shell命令](#323-shell命令)
+      - [3.2.3.1. 工具命令](#3231-工具命令)
+      - [3.2.3.2. 实用命令](#3232-实用命令)
+      - [3.2.3.3. 自定义命令](#3233-自定义命令)
+  - [3.3. `Http` 协议](#33-http-协议)
+    - [3.3.1. 版本](#331-版本)
+    - [3.3.2. `Headers`](#332-headers)
+      - [3.3.2.1. `General` 通用首部字段](#3321-general-通用首部字段)
+      - [3.3.2.2. `Request` 请求首部字段](#3322-request-请求首部字段)
+      - [3.3.2.3. `Response` 响应首部字段](#3323-response-响应首部字段)
+      - [3.3.2.4. `Entity` 实体首部字段](#3324-entity-实体首部字段)
+  - [3.4. JVM](#34-jvm)
+  - [3.5. 浏览器](#35-浏览器)
+    - [3.5.1. 同源策略](#351-同源策略)
 - [4. 基础知识](#4-基础知识)
-    - [4.1. 数据结构](#41-数据结构)
-    - [4.2. 架构](#42-架构)
-        - [4.2.1. Remote Procedure Calls](#421-remote-procedure-calls)
-    - [4.3. 算法](#43-算法)
-        - [4.3.1. 复杂度](#431-复杂度)
-            - [4.3.1.1. 时间复杂度](#4311-时间复杂度)
-            - [4.3.1.2. 空间复杂度](#4312-空间复杂度)
-        - [4.3.2. `MapReduce`](#432-mapreduce)
-        - [4.3.3. `Bit-map`](#433-bit-map)
-        - [4.3.4. `Bloom Filter`](#434-bloom-filter)
-        - [4.3.5. 排序算法](#435-排序算法)
-            - [4.3.5.1. 冒泡法](#4351-冒泡法)
-            - [4.3.5.2. 插入法](#4352-插入法)
-            - [4.3.5.3. 快速排序](#4353-快速排序)
-    - [4.4. 各种锁机制](#44-各种锁机制)
-        - [4.4.1. 乐观锁](#441-乐观锁)
-        - [4.4.2. 悲观锁](#442-悲观锁)
-        - [4.4.3. 分布式锁](#443-分布式锁)
+  - [4.1. 数据结构](#41-数据结构)
+  - [4.2. 架构](#42-架构)
+    - [4.2.1. `Remote Procedure Calls`](#421-remote-procedure-calls)
+    - [4.2.2. `ELK`](#422-elk)
+  - [4.3. 算法](#43-算法)
+    - [4.3.1. 复杂度](#431-复杂度)
+      - [4.3.1.1. 时间复杂度](#4311-时间复杂度)
+      - [4.3.1.2. 空间复杂度](#4312-空间复杂度)
+    - [4.3.2. `MapReduce`](#432-mapreduce)
+    - [4.3.3. `Bit-map`](#433-bit-map)
+    - [4.3.4. `Bloom Filter`](#434-bloom-filter)
+    - [4.3.5. 排序算法](#435-排序算法)
+      - [4.3.5.1. 冒泡法](#4351-冒泡法)
+      - [4.3.5.2. 插入法](#4352-插入法)
+      - [4.3.5.3. 快速排序](#4353-快速排序)
+  - [4.4. 各种锁机制](#44-各种锁机制)
+    - [4.4.1. 乐观锁](#441-乐观锁)
+    - [4.4.2. 悲观锁](#442-悲观锁)
+    - [4.4.3. 分布式锁](#443-分布式锁)
 - [5. 架构设计](#5-架构设计)
-    - [5.1. 分布式](#51-分布式)
-        - [5.1.1. 取号器](#511-取号器)
-        - [5.1.2. 幂等性](#512-幂等性)
-    - [5.2. 高并发](#52-高并发)
-        - [5.2.1. 消息队列](#521-消息队列)
+  - [5.1. 分布式](#51-分布式)
+    - [5.1.1. 取号器](#511-取号器)
+    - [5.1.2. 幂等性](#512-幂等性)
+  - [5.2. 高并发](#52-高并发)
+    - [5.2.1. 消息队列](#521-消息队列)
+      - [5.2.1.1. `RabbitMQ`](#5211-rabbitmq)
 - [6. 应用工具](#6-应用工具)
-    - [6.1. 运维工具](#61-运维工具)
-        - [6.1.1. `Grafana`](#611-grafana)
-    - [6.2. 微服务](#62-微服务)
-        - [6.2.1. `ZooKeeper`](#621-zookeeper)
-        - [6.2.2. `Kafka`](#622-kafka)
-        - [6.2.3. `K8S`](#623-k8s)
-    - [6.3. 架构](#63-架构)
-        - [6.3.1. 规则引擎](#631-规则引擎)
-    - [6.4. 项目管理](#64-项目管理)
-    - [6.5. 版本管理](#65-版本管理)
-        - [6.5.1. `SemVer`](#651-semver)
-        - [6.5.2. Git](#652-git)
-            - [6.5.2.1. 常用命令](#6521-常用命令)
-            - [6.5.2.2. 不常用命令](#6522-不常用命令)
-            - [6.5.2.3. `git commit`](#6523-git-commit)
-            - [6.5.2.4. 工作区、暂存区、本地仓库、远程仓库](#6524-工作区暂存区本地仓库远程仓库)
-            - [6.5.2.5. 分支操作](#6525-分支操作)
-            - [6.5.2.6. 自定义`Git`命令](#6526-自定义git命令)
-        - [6.5.3. `GitHub`](#653-github)
-            - [6.5.3.1. `Github` 搜索](#6531-github-搜索)
-    - [6.6. `Maven`](#66-maven)
-    - [6.7. `NPM`](#67-npm)
-        - [6.7.1. `npm outdated`](#671-npm-outdated)
-        - [6.7.2. `npm update`](#672-npm-update)
-        - [6.7.3. `npm cache`](#673-npm-cache)
-    - [6.8. `Yarn`](#68-yarn)
+  - [6.1. 运维工具](#61-运维工具)
+    - [6.1.1. `Grafana`](#611-grafana)
+  - [6.2. 微服务](#62-微服务)
+    - [6.2.1. `ZooKeeper`](#621-zookeeper)
+    - [6.2.2. `Kafka`](#622-kafka)
+    - [6.2.3. `K8S`](#623-k8s)
+  - [6.3. 架构](#63-架构)
+    - [6.3.1. 规则引擎](#631-规则引擎)
+  - [6.4. 项目管理](#64-项目管理)
+  - [6.5. 版本管理](#65-版本管理)
+    - [6.5.1. `SemVer`](#651-semver)
+    - [6.5.2. `Git`](#652-git)
+      - [6.5.2.1. 常用命令](#6521-常用命令)
+      - [6.5.2.2. 不常用命令](#6522-不常用命令)
+      - [6.5.2.3. `git commit`](#6523-git-commit)
+      - [6.5.2.4. 工作区、暂存区、本地仓库、远程仓库](#6524-工作区暂存区本地仓库远程仓库)
+      - [6.5.2.5. 分支操作](#6525-分支操作)
+      - [6.5.2.6. 自定义`Git`命令](#6526-自定义git命令)
+    - [6.5.3. `GitHub`](#653-github)
+      - [6.5.3.1. `Github` 搜索](#6531-github-搜索)
+  - [6.6. `Maven`](#66-maven)
+  - [6.7. `NPM`](#67-npm)
+    - [6.7.1. `npm outdated`](#671-npm-outdated)
+    - [6.7.2. `npm update`](#672-npm-update)
+    - [6.7.3. `npm cache`](#673-npm-cache)
+  - [6.8. `Yarn`](#68-yarn)
 - [7. 工程化](#7-工程化)
-    - [7.1. `Docker`](#71-docker)
-        - [7.1.1. `docker`命令](#711-docker命令)
-        - [7.1.2. `docker mysql`](#712-docker-mysql)
-    - [7.2. 单元测试](#72-单元测试)
-        - [7.2.1. `Mocha`](#721-mocha)
-        - [7.2.2. `Jest`](#722-jest)
-        - [7.2.3. `SuperTest`](#723-supertest)
-    - [7.3. 前端工程化](#73-前端工程化)
-        - [7.3.1. `webpack`](#731-webpack)
-        - [7.3.2. `gulp`](#732-gulp)
-        - [7.3.3. `grunt`](#733-grunt)
+  - [7.1. `Docker`](#71-docker)
+    - [7.1.1. 释义](#711-释义)
+    - [7.1.2. `docker`命令](#712-docker命令)
+    - [7.1.3. `docker mysql`](#713-docker-mysql)
+  - [7.2. 单元测试](#72-单元测试)
+    - [7.2.1. `Mocha`](#721-mocha)
+    - [7.2.2. `Jest`](#722-jest)
+    - [7.2.3. `SuperTest`](#723-supertest)
+  - [7.3. 前端工程化](#73-前端工程化)
+    - [7.3.1. `webpack`](#731-webpack)
+    - [7.3.2. `gulp`](#732-gulp)
+    - [7.3.3. `grunt`](#733-grunt)
 - [8. 开发语言](#8-开发语言)
-    - [8.1. `Java`](#81-java)
-    - [8.2. `JavaScript`](#82-javascript)
-        - [8.2.1. `JavaScript` 源码阅读](#821-javascript-源码阅读)
-            - [8.2.1.1. `sort`](#8211-sort)
-    - [8.3. NodeJS](#83-nodejs)
-        - [8.3.1. 奇淫巧技](#831-奇淫巧技)
-        - [8.3.2. 经典面试题](#832-经典面试题)
-            - [8.3.2.1. 实现一个 `sleep` 函数](#8321-实现一个-sleep-函数)
-            - [8.3.2.2. 生成 `从0到n` 的数组](#8322-生成-从0到n-的数组)
-            - [8.3.2.3. 实现高阶函数](#8323-实现高阶函数)
-        - [8.3.3. Modules](#833-modules)
-        - [8.3.4. 生产问题](#834-生产问题)
-            - [8.3.4.1. 内存泄漏](#8341-内存泄漏)
-            - [8.3.4.2. 文件编码问题](#8342-文件编码问题)
-    - [8.4. TypeScript](#84-typescript)
+  - [8.1. `Java`](#81-java)
+  - [8.2. `JavaScript`](#82-javascript)
+    - [8.2.1. `JavaScript` 源码阅读](#821-javascript-源码阅读)
+      - [8.2.1.1. `sort`](#8211-sort)
+  - [8.3. NodeJS](#83-nodejs)
+    - [8.3.1. 奇淫巧技](#831-奇淫巧技)
+    - [8.3.2. 经典面试题](#832-经典面试题)
+      - [8.3.2.1. 实现一个 `sleep` 函数](#8321-实现一个-sleep-函数)
+      - [8.3.2.2. 生成 `从0到n` 的数组](#8322-生成-从0到n-的数组)
+      - [8.3.2.3. 实现高阶函数](#8323-实现高阶函数)
+    - [8.3.3. Modules](#833-modules)
+    - [8.3.4. 生产问题](#834-生产问题)
+      - [8.3.4.1. 内存泄漏](#8341-内存泄漏)
+      - [8.3.4.2. 文件编码问题](#8342-文件编码问题)
+  - [8.4. TypeScript](#84-typescript)
 - [9. 数据库](#9-数据库)
-    - [9.1. 调优方式](#91-调优方式)
-        - [9.1.1. 分库分表](#911-分库分表)
-        - [9.1.2. 读写分离](#912-读写分离)
-        - [9.1.3. 查询缓存](#913-查询缓存)
-    - [9.2. Redis](#92-redis)
-    - [9.3. MySQL](#93-mysql)
-        - [9.3.1. 锁机制](#931-锁机制)
-    - [9.4. Mongo](#94-mongo)
-        - [9.4.1. MongoDB](#941-mongodb)
-            - [9.4.1.1. ObjectId Generator](#9411-objectid-generator)
-        - [9.4.2. Mongoose](#942-mongoose)
-            - [9.4.2.1. `Schema`](#9421-schema)
-            - [9.4.2.2. `find`](#9422-find)
-            - [9.4.2.3. `Aggregate`](#9423-aggregate)
-    - [9.5. ElasticSearch](#95-elasticsearch)
-    - [9.6. Spark](#96-spark)
-    - [9.7. Hadoop](#97-hadoop)
+  - [9.1. 调优方式](#91-调优方式)
+    - [9.1.1. 分库分表](#911-分库分表)
+    - [9.1.2. 读写分离](#912-读写分离)
+    - [9.1.3. 查询缓存](#913-查询缓存)
+  - [9.2. Redis](#92-redis)
+  - [9.3. MySQL](#93-mysql)
+    - [9.3.1. 锁机制](#931-锁机制)
+  - [9.4. Mongo](#94-mongo)
+    - [9.4.1. MongoDB](#941-mongodb)
+      - [9.4.1.1. ObjectId Generator](#9411-objectid-generator)
+    - [9.4.2. Mongoose](#942-mongoose)
+      - [9.4.2.1. `Schema`](#9421-schema)
+      - [9.4.2.2. `find`](#9422-find)
+      - [9.4.2.3. `Aggregate`](#9423-aggregate)
+  - [9.5. ElasticSearch](#95-elasticsearch)
+  - [9.6. Spark](#96-spark)
+  - [9.7. Hadoop](#97-hadoop)
 - [10. 解决方案](#10-解决方案)
-    - [10.1. 电商系统](#101-电商系统)
+  - [10.1. 电商系统](#101-电商系统)
 
 <!-- /TOC -->
 
 ## 3. 底层原理
 
-### 3.1. 操作系统
+阐述计算机是如何工作；操作系统对系统资源的使用管理；协议说明
 
-### 3.2. Linux
+### 3.1. 操作系统原理
+
+### 3.2. `Linux`
 
 #### 3.2.1. 操作系统
 
-##### 3.2.1.1. CentOS
+##### 3.2.1.1. `CentOS`
 
-##### 3.2.1.2. Mac OS
+##### 3.2.1.2. `Mac OS`
 
 - `Homebrew` ，`macOS` 缺失的软件包的管理器
 
-```shell
+```bash
 # 包管理工具 Homerew
 # 安装xxx包
 brew install xxx
 ```
 
-##### 3.2.1.3. Ubuntu
+##### 3.2.1.3. `Ubuntu`
 
 #### 3.2.2. 文件系统
 
@@ -174,7 +186,7 @@ brew install xxx
 
 - 文件属性及权限
 
-```shell
+```bash
 # 显示该文件夹下所有文件和文件夹
 ls -l
 
@@ -212,20 +224,28 @@ chmod a+x filename
 ##### 3.2.3.1. 工具命令
 
 - `axel`
-    - 说明：
-        - Light command line download accelerator for Linux and Unix
-        - Linux下一个不错的HTTP/ftp高速下载工具。支持多线程下载、断点续传，且可以从多个地址或者从一个地址的多个连接来下载同一个文件。
-    - 官网：[GitHub » axel-download-accelerator/axel](https://github.com/axel-download-accelerator/axel)
-    - 安装：`brew install axel`
-    - 用法：
-        - 最大连接数：`-n x`，如 `-n 5`，即最多使用5个连接。
-        - 最大下载速度：`-s x`，如 `-s 1024`，即最大速度为 `1024bytes/s`
-    - 参考：
+  - 说明：
+    - Light command line download accelerator for Linux and Unix
+    - Linux下一个不错的HTTP/ftp高速下载工具。支持多线程下载、断点续传，且可以从多个地址或者从一个地址的多个连接来下载同一个文件。
+  - 官网：[GitHub » axel-download-accelerator/axel](https://github.com/axel-download-accelerator/axel)
+  - 安装：`brew install axel`
+  - 用法：
+    - 最大连接数：`-n x`，如 `-n 5`，即最多使用5个连接。
+    - 最大下载速度：`-s x`，如 `-s 1024`，即最大速度为 `1024bytes/s`
+  - 参考：
 
     > **`COPY FROM`** [Linux下载工具wget和axel简介](https://www.kafan.cn/edu/6141522.html)
     > **`COPY FROM`** [Linux命令大全 » 网络管理 » axel](http://man.linuxde.net/axel)
 
 - `free`
+- `ln`
+
+链接文件，创建快捷方式
+
+```bash
+ln -s [源文件路径] [目标路径]
+```
+
 - `ls`
 
 > **`COPY FROM`** [MAC OS X 命令终端的颜色显示](https://blog.csdn.net/wxqee/article/details/49406597)
@@ -240,7 +260,7 @@ chmod a+x filename
 
 - 查询某个命令/软件的安装目录，以 `redis` 举例
 
-```shell
+```bash
 which redis
 whereis redis
 # 若以上无法找到，使用 ps 得到进程号 xxx
@@ -254,7 +274,7 @@ ls -l /proc/xxx/cwd
 
 > **`COPY FROM`** [Mac: Alias[设置命令的别名]](https://www.cnblogs.com/ihojin/p/mac-align.html)
 
-```shell
+```bash
 # 编辑，新增命令别名
 vim ~/.bash_profile
 
@@ -264,7 +284,7 @@ source ~/.bash_profile
 
 - 命令别名
 
-```shell
+```bash
 # User Specific Shell And Functions
 
 # 查询en0网卡的IP地址
@@ -273,7 +293,7 @@ alias ipget="ipconfig getifaddr en0"
 
 - `zsh`
 
-```shell
+```bash
 # 安装
 sh -c "$(wget https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh -O -)"
 
@@ -287,11 +307,31 @@ source ~/.bash_profile
 source ~/.zshrc
 ```
 
-### 3.3. Http协议
+### 3.3. `Http` 协议
 
-#### 3.3.1. Header
+> **`BOOK`** [《图解HTTP》- 上野 宣 (作者) 于均良 (译者)](http://www.ituring.com.cn/book/1229)
+
+#### 3.3.1. 版本
+
+#### 3.3.2. `Headers`
+
+##### 3.3.2.1. `General` 通用首部字段
+
+既可以出现在请求报头，也可以出现在响应报头中。
+
+- `Cache-Control` : 控制缓存的行为，`private, max-age=0, no-cache`
+
+##### 3.3.2.2. `Request` 请求首部字段
+
+##### 3.3.2.3. `Response` 响应首部字段
+
+##### 3.3.2.4. `Entity` 实体首部字段
 
 ### 3.4. JVM
+
+### 3.5. 浏览器
+
+#### 3.5.1. 同源策略
 
 ## 4. 基础知识
 
@@ -299,7 +339,13 @@ source ~/.zshrc
 
 ### 4.2. 架构
 
-#### 4.2.1. Remote Procedure Calls
+#### 4.2.1. `Remote Procedure Calls`
+
+#### 4.2.2. `ELK`
+
+`ElasticSearch、Logstash、Kibana、FileBeat` 等 `Elastic Stack` 相关工具的说明
+
+具体见 [ElasticSearch](./ElasticSearch)
 
 ### 4.3. 算法
 
@@ -384,6 +430,12 @@ const QuickSort = (array) => {
 
 #### 5.2.1. 消息队列
 
+##### 5.2.1.1. `RabbitMQ`
+
+> [Part 1: RabbitMQ Best Practice](https://www.cloudamqp.com/blog/2017-12-29-part1-rabbitmq-best-practice.html)
+>
+> [Part 3: 13 common RabbitMQ mistakes](https://www.cloudamqp.com/blog/2018-01-19-part4-rabbitmq-13-common-errors.html)
+
 ## 6. 应用工具
 
 ### 6.1. 运维工具
@@ -420,13 +472,13 @@ Semantic Versioning Specification. 语义版本规范
 >
 > **`COPY FROM`** [semver/semver](https://github.com/semver/semver)
 
-#### 6.5.2. Git
+#### 6.5.2. `Git`
 
 > **`COPY FROM`**[Git教程 - By 廖雪峰](https://www.liaoxuefeng.com/wiki/0013739516305929606dd18361248578c67b8067c8c017b000)
 
 ##### 6.5.2.1. 常用命令
 
-```shell
+```bash
 
 # 查询缓存区状态
 git status
@@ -436,7 +488,7 @@ git add .
 
 ##### 6.5.2.2. 不常用命令
 
-```shell
+```bash
 
 # 查看提交日志
 git log --pretty=oneline
@@ -448,7 +500,7 @@ git reflog
 
 > **`COPY FROM`** [git commit 规范指南](https://segmentfault.com/a/1190000009048911)
 
-```shell
+```bash
 
 # 全局安装CLI向导
 npm install -g commitizen
@@ -487,15 +539,15 @@ Untracked files:
 ```
 
 - 使用 `git status` 可以查看当前分支下工作区中文件变动
-    - 使用 `git checkout -- <file>` 可`丢弃`当前分支下工作区中文件变动
+  - 使用 `git checkout -- <file>` 可`丢弃`当前分支下工作区中文件变动
 - 使用 `git add <file>` 即将工作区变动的文件内容加入到暂存区中
-    - 使用 `git reset HEAD <file>` 可`回退`缓存区中变动
+  - 使用 `git reset HEAD <file>` 可`回退`缓存区中变动
 - 使用 `git commit` 即将暂存区所有内容提交到当前分支的本地仓库
 - 使用 `git push` 即将本地仓库中变动内容推送到远程仓库中
 
 ##### 6.5.2.5. 分支操作
 
-```shell
+```bash
 # 查看分支
 git branch
 
@@ -519,14 +571,14 @@ git branch -d <name>
 
 - 自定义配置
 
-```shell
+```bash
 # git命令显示颜色
 git config --global color.ui true
 ```
 
 - 配置命令别名
 
-```shell
+```bash
 
 # 定义git lg别名
 git config --global alias.lg "log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit"
@@ -539,7 +591,7 @@ git config --global alias.br branch
 git config --global alias.last 'log -1'
 ```
 
-```shell
+```bash
 
 # 切换到dev
 git co dev
@@ -589,17 +641,26 @@ Github 基于 ElasticSearch ，所以支持 ES 的 [Elasticsearch Reference » S
 
 ### 7.1. `Docker`
 
-#### 7.1.1. `docker`命令
+#### 7.1.1. 释义
+
+- `image`
+- `container`
+
+#### 7.1.2. `docker`命令
 
 > **`COPY FROM`** [Docker run 命令 | 菜鸟教程](http://www.runoob.com/docker/docker-run-command.html)
 
-```shell
+```bash
 
 # 查询是否有对应的image，及其版本信息
 docker search redis
 
-# 下载最新版本
+# 下载最新版本image
 docker pull redis
+# 查看已下载images list
+docker images
+# 删除image
+docker rmi <image-name>
 
 # 启动镜像，并中转接口，指定启动名称
 docker run -it --name redis-server -p 6379:6379 redis
@@ -613,23 +674,47 @@ docker exec -it mongodb mongo admin
 docker ps
 # 查看所有镜像
 docker ps -a
+# 删除镜像
+docker rm <container-name>
+
+# 查看镜像的日志
+docker logs <container-name>
 ```
 
-#### 7.1.2. `docker mysql`
+#### 7.1.3. `docker mysql`
+
+- 准备`mysql`的安装目录，此处使用 `~/code/Tools/mysql` 作为示例
+  - `data`目录将映射为`mysql`容器配置的数据文件存放路径
+  - `logs`目录将映射为`mysql`容器的日志目录
+  - `conf`目录里的配置文件将映射为`mysql`容器的配置文件
+
+```bash
+cd ~/code/Tools/mysql
+mkdir data logs conf
+```
 
 - 安装并运行mysql
 
-```shell
+```bash
 docker search mysql
 # 下载mysql镜像
 docker pull mysql
-# 后台运行mysql，并映射端口到主机
-docker run -p 3306:3306 --name mysql -e MYSQL_ROOT_PASSWORD=root -d mysql
+# 创建容器并运行实例
+docker run -p 3306:3306 --name mysql -v ~/code/Tools/mysql/conf:/etc/mysql/conf.d  -v ~/code/Tools/mysql/logs:/logs -v ~/code/Tools/mysql/data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=root -d mysql 
+# 拆解说明
+docker run
+ -p 3306:3306                                           # 映射容器内3306端口到本地环境
+ --name mysql                                           # 启动容器的名字
+ -e MYSQL_ROOT_PASSWORD=root                            # mysql管理员账号密码
+ -d mysql                                               # 使用的image
+ -v ~/code/Tools/mysql/conf:/etc/mysql/conf.d           # 映射配置文件，将主机当前目录下的 conf 挂载到容器的 /etc/mysql/my.cnf
+ -v ~/code/Tools/mysql/logs:/logs                       # 映射日志目录，将主机当前目录下的 logs 挂载到容器的 /logs
+ -v ~/code/Tools/mysql/data:/var/lib/mysql              # 映射数据文件，将主机当前目录下的 data 挂载到容器的 /var/lib/mysql
 ```
 
 - 登录mysql更新配置
 
-```shell
+```bash
 # 进入mysql所在docker
 docker exec -it mysql bash
 # 连接mysql客户端
