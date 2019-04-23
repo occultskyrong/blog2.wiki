@@ -136,7 +136,10 @@
     - [9.1.3. 查询缓存](#913-查询缓存)
   - [9.2. Redis](#92-redis)
   - [9.3. MySQL](#93-mysql)
-    - [9.3.1. 锁机制](#931-锁机制)
+    - [9.3.1. 常规操作](#931-常规操作)
+      - [9.3.1.1. 权限](#9311-权限)
+      - [9.3.1.2. 数据导出](#9312-数据导出)
+    - [9.3.2. 锁机制](#932-锁机制)
   - [9.4. Mongo](#94-mongo)
     - [9.4.1. MongoDB](#941-mongodb)
       - [9.4.1.1. ObjectId Generator](#9411-objectid-generator)
@@ -955,14 +958,59 @@ function add(...args) {
 ### 9.2. Redis
 
 - `Set`
-    - **What** ：无序不重复数组
-    - **Where** ：校验某个元素是否已存在。
-    - **How** ：`SADD` 增加 不同的 `set` + 相同的 `member` ，返回1则说明不存在；否则说明存在。
-    - **Why** ：`set` 中的 `member` 具有唯一性；写入 `member` 时，如 `member` 不存在，则返回 `(integer) 1` ；否则返回 `(integer) 0`
+  - **What** ：无序不重复数组
+  - **Where** ：校验某个元素是否已存在。
+  - **How** ：`SADD` 增加 不同的 `set` + 相同的 `member` ，返回1则说明不存在；否则说明存在。
+  - **Why** ：`set` 中的 `member` 具有唯一性；写入 `member` 时，如 `member` 不存在，则返回 `(integer) 1` ；否则返回 `(integer) 0`
 
 ### 9.3. MySQL
 
-#### 9.3.1. 锁机制
+#### 9.3.1. 常规操作
+
+有关`mysql`的安装，见上文中`docker mysql`，此章节不再赘述
+
+##### 9.3.1.1. 权限
+
+下文命令/操作，均以以下配置为环境
+
+```config
+mysql -h 127.0.0.1 -uroot -p
+root
+```
+
+```bash
+# 切换到mysql数据库
+use mysql;
+# 查询当前用户权限信息
+SELECT Host,User,Select_priv,Insert_priv,Update_priv,Delete_priv,Create_priv FROM user;
+# 修改密码
+SET password for root@localhost = password('123');  
+```
+
+###### 遇到 `caching-sha2-password` 问题
+
+错误描述信息: `MySQL said: Authentication plugin 'caching_sha2_password' cannot be loaded: dlopen(/usr/local/lib/plugin/caching_sha2_password.so, 2): image not found`
+
+```bash
+# 查看用户的加密方式
+SELECT Host,User,authentication_string,plugin FROM user;
+# 查看用户密码的过期信息
+SELECT password_expired,password_last_changed,password_lifetime  FROM user;
+# 结果中plugin为 caching_sha2_password
+# 更新用户密码
+ALTER USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY '123456';
+# 再次查看plugin信息，已经变成 mysql_native_password
+
+# 此时可以通过局域网进行连接
+```
+
+##### 9.3.1.2. 数据导出
+
+```bash
+
+```
+
+#### 9.3.2. 锁机制
 
 > **`COPY FROM`** [『浅入浅出』MySQL 和 InnoDB](https://draveness.me/mysql-innodb)
 
