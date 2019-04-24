@@ -118,38 +118,39 @@
   - [8.2. `JavaScript`](#82-javascript)
     - [8.2.1. `JavaScript` 源码阅读](#821-javascript-源码阅读)
       - [8.2.1.1. `sort`](#8211-sort)
-  - [8.3. NodeJS](#83-nodejs)
+  - [8.3. `NodeJS`](#83-nodejs)
     - [8.3.1. 奇淫巧技](#831-奇淫巧技)
     - [8.3.2. 经典面试题](#832-经典面试题)
       - [8.3.2.1. 实现一个 `sleep` 函数](#8321-实现一个-sleep-函数)
       - [8.3.2.2. 生成 `从0到n` 的数组](#8322-生成-从0到n-的数组)
       - [8.3.2.3. 实现高阶函数](#8323-实现高阶函数)
-    - [8.3.3. Modules](#833-modules)
+    - [8.3.3. `Modules`](#833-modules)
     - [8.3.4. 生产问题](#834-生产问题)
       - [8.3.4.1. 内存泄漏](#8341-内存泄漏)
       - [8.3.4.2. 文件编码问题](#8342-文件编码问题)
-  - [8.4. TypeScript](#84-typescript)
+  - [8.4. `TypeScript`](#84-typescript)
 - [9. 数据库](#9-数据库)
   - [9.1. 调优方式](#91-调优方式)
     - [9.1.1. 分库分表](#911-分库分表)
     - [9.1.2. 读写分离](#912-读写分离)
     - [9.1.3. 查询缓存](#913-查询缓存)
-  - [9.2. Redis](#92-redis)
-  - [9.3. MySQL](#93-mysql)
+  - [9.2. `Redis`](#92-redis)
+  - [9.3. `MySQL`](#93-mysql)
     - [9.3.1. 常规操作](#931-常规操作)
       - [9.3.1.1. 权限](#9311-权限)
       - [9.3.1.2. 数据导出](#9312-数据导出)
     - [9.3.2. 锁机制](#932-锁机制)
-  - [9.4. Mongo](#94-mongo)
-    - [9.4.1. MongoDB](#941-mongodb)
+  - [9.4. `Mongo`](#94-mongo)
+    - [9.4.1. `MongoDB`](#941-mongodb)
       - [9.4.1.1. ObjectId Generator](#9411-objectid-generator)
-    - [9.4.2. Mongoose](#942-mongoose)
+      - [9.4.1.2. `oplog`](#9412-oplog)
+    - [9.4.2. `Mongoose`](#942-mongoose)
       - [9.4.2.1. `Schema`](#9421-schema)
       - [9.4.2.2. `find`](#9422-find)
       - [9.4.2.3. `Aggregate`](#9423-aggregate)
   - [9.5. ElasticSearch](#95-elasticsearch)
-  - [9.6. Spark](#96-spark)
-  - [9.7. Hadoop](#97-hadoop)
+  - [9.6. `Spark`](#96-spark)
+  - [9.7. `Hadoop`](#97-hadoop)
 - [10. 解决方案](#10-解决方案)
   - [10.1. 电商系统](#101-电商系统)
 
@@ -841,7 +842,7 @@ if (to - from > 1000) {
 > **`REFERENCE`** [JS-数组sort方法用的是哪种排序算法](https://www.jianshu.com/p/0ddbc3c8f683)
 > **`REFERENCE`** [JS 数组操作之源码分析](https://www.jianshu.com/p/c19ba1ed52a0)
 
-### 8.3. NodeJS
+### 8.3. `NodeJS`
 
 #### 8.3.1. 奇淫巧技
 
@@ -884,7 +885,7 @@ function add(...args) {
 }
 ```
 
-#### 8.3.3. Modules
+#### 8.3.3. `Modules`
 
 `NodeJS` 中 常使用的 `module` 库，见对应 `Git` 仓库
 
@@ -943,7 +944,7 @@ function add(...args) {
   res.end(content);
 ```
 
-### 8.4. TypeScript
+### 8.4. `TypeScript`
 
 ## 9. 数据库
 
@@ -955,7 +956,7 @@ function add(...args) {
 
 #### 9.1.3. 查询缓存
 
-### 9.2. Redis
+### 9.2. `Redis`
 
 - `Set`
   - **What** ：无序不重复数组
@@ -963,11 +964,11 @@ function add(...args) {
   - **How** ：`SADD` 增加 不同的 `set` + 相同的 `member` ，返回1则说明不存在；否则说明存在。
   - **Why** ：`set` 中的 `member` 具有唯一性；写入 `member` 时，如 `member` 不存在，则返回 `(integer) 1` ；否则返回 `(integer) 0`
 
-### 9.3. MySQL
+### 9.3. `MySQL`
+
+该部分仅涉及相关数据库的操作和使用，有关`mysql`的安装及配置，见上文中`docker mysql`，此章节不再赘述
 
 #### 9.3.1. 常规操作
-
-有关`mysql`的安装，见上文中`docker mysql`，此章节不再赘述
 
 ##### 9.3.1.1. 权限
 
@@ -1006,23 +1007,68 @@ ALTER USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY '123456';
 
 ##### 9.3.1.2. 数据导出
 
-```bash
-
-```
-
 #### 9.3.2. 锁机制
 
 > **`COPY FROM`** [『浅入浅出』MySQL 和 InnoDB](https://draveness.me/mysql-innodb)
 
-### 9.4. Mongo
+### 9.4. `Mongo`
 
-#### 9.4.1. MongoDB
+#### 9.4.1. `MongoDB`
 
 ##### 9.4.1.1. ObjectId Generator
 
 > **`COPY FROM`** [Generating Globally Unique Identifiers for Use with MongoDB](https://www.mongodb.com/blog/post/generating-globally-unique-identifiers-for-use-with-mongodb)
 
-#### 9.4.2. Mongoose
+##### 9.4.1.2. `oplog`
+
+> **`COPY FROM`** [Replica Set Oplog](https://docs.mongodb.com/manual/core/replica-set-oplog/)
+>
+> The oplog (operations log) is a special capped collection that keeps a rolling record of all operations that modify the data stored in your databases.
+
+- 在 `/etc/mongodb.conf`配置
+
+> [MongoDB: replSet can't get local.system.replset config from self or any seed “server is not running with --replSet”](https://stackoverflow.com/questions/31926795/mongodb-replset-cant-get-local-system-replset-config-from-self-or-any-seed-se)
+>
+> [Administration > Configuration and Maintenance > Run-time Database Configuration](https://docs.mongodb.com/manual/administration/configuration/#replication-and-sharding-configuration)
+
+```bash
+sudo vim /etc/mongodb.conf
+
+# 编辑文件
+replication:
+   replSetName: rs0
+processManagement:
+   fork: true
+
+# 重启 mongod
+su
+ps -ef | grep mongod
+kill <pid>
+# 使用配置文件启动
+/usr/bin/mongod --config /etc/mongod.conf &
+```
+
+- `mongod` 启动出现错误
+
+> [MongoDB:Too many open files](https://blog.csdn.net/cug_heshun2013/article/details/50916597)
+
+```bash
+# 查看 mongo 日志
+tail -f /var/log/mongodb/mongod.log
+# 查看配置文件中信息
+storage:
+  dbPath: /var/lib/mongodb
+  journal:
+    enabled: true
+# 修复 mongo ， dbpath即为上文件中对应信息
+mongod --repair --dbpath=/var/lib/mongodb
+# 删除 锁定文件
+rm /var/lib/mongodb/mongod.lock
+# 重新分配权限
+sudo chown -R mongodb:mongodb /var/lib/mongodb/
+```
+
+#### 9.4.2. `Mongoose`
 
 ##### 9.4.2.1. `Schema`
 
@@ -1067,16 +1113,15 @@ const mongoose = require('mongoose');
 const { ObjectId } = mongoose.Types;
 // type:string - id
 Model.aggregate([{ $match: { _id: new Object(id) } }]);
-
 ```
 
 ### 9.5. ElasticSearch
 
 > 见[./ElasticSearch.md](./elasticsearch)
 
-### 9.6. Spark
+### 9.6. `Spark`
 
-### 9.7. Hadoop
+### 9.7. `Hadoop`
 
 ## 10. 解决方案
 
