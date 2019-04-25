@@ -104,7 +104,10 @@
   - [7.1. `Docker`](#71-docker)
     - [7.1.1. 释义](#711-释义)
     - [7.1.2. `docker`命令](#712-docker命令)
-    - [7.1.3. `docker mysql`](#713-docker-mysql)
+      - [7.1.2.1. `docker network`](#7121-docker-network)
+    - [7.1.3. `docker kafka`](#713-docker-kafka)
+    - [7.1.4. `docker mysql`](#714-docker-mysql)
+    - [7.1.5. `docker mongo`](#715-docker-mongo)
   - [7.2. 单元测试](#72-单元测试)
     - [7.2.1. `Mocha`](#721-mocha)
     - [7.2.2. `Jest`](#722-jest)
@@ -456,7 +459,11 @@ const QuickSort = (array) => {
 
 #### 6.2.1. `ZooKeeper`
 
+见下文中 `docker kafka`
+
 #### 6.2.2. `Kafka`
+
+见下文中 `docker kafka`
 
 #### 6.2.3. `K8S`
 
@@ -666,31 +673,163 @@ docker images
 # 删除image
 docker rmi <image-name>
 
-# 启动镜像，并中转接口，指定启动名称
+# 启动实例，并中转接口，指定启动名称
 docker run -it --name redis-server -p 6379:6379 redis
 docker run -it --name mongodb -p 27017:27017 mongo
-# 进入容器
+# 进入实例
 docker exec -it mongodb mongo admin
 
 # CTRL+Q+P 退出
 
-# 查看已启动镜像
+# 查看已启动实例
 docker ps
-# 查看所有镜像
+# 查看所有实例
 docker ps -a
-# 删除镜像
+# 删除实例
 docker rm <container-name>
 
-# 查看镜像的日志
+# 查看实例的日志
 docker logs <container-name>
 ```
 
-#### 7.1.3. `docker mysql`
+##### 7.1.2.1. `docker network`
+
+因为 `kafka` 需要连接到 `zookeeper` ，所以创建一个虚拟的局域网，用于两者的连接和管理
+
+> [docker network](https://docs.docker.com/engine/reference/commandline/network/)
+
+```shell
+# 查看已有network列表
+docker network ls
+# 移除已创建的网络
+docker network rm zookeeper-network
+
+# 初始化 Swarm
+docker swarm init
+docker swarm join-token manager
+
+# 创建网络
+# 使用 overlay 的驱动，在网段 192.168.100.100/25 上创建网关为 192.168.100.100 、IP范围为 192.168.100.100/24 的子网，且可以连接到此网络
+# 可使用的IP数量为 2^(32-25)=128
+docker network create -d overlay \
+--subnet=192.168.100.0/25 \
+--gateway=192.168.100.100 \
+--ip-range=192.168.100.0/24 \
+--attachable \
+zookeeper-network
+
+# 查看当前网络的详情
+docker network inspect zookeeper-network
+```
+
+#### 7.1.3. `docker kafka`
+
+- 参考文献
+
+> [使用docker安装kafka](https://blog.csdn.net/lblblblblzdx/article/details/80548294)
+>
+> [基于docker部署的微服务架构（五）： docker环境下的zookeeper和kafka部署](https://my.oschina.net/lhztt/blog/791664)
+>
+> [在Docker环境下部署Kafka](https://blog.csdn.net/snowcity1231/article/details/54946857)
+>
+> [Kafka shell 基本命令](https://blog.csdn.net/Dean_WangHW/article/details/53606193)
+>
+> [kafka 创建消费者报错 consumer zookeeper is not a recognized option](https://blog.csdn.net/csdn_sunlighting/article/details/81516646)
+>
+> [kafka如何彻底删除topic及数据](https://blog.csdn.net/belalds/article/details/80575751)
+>
+> 管理平台 [yahoo/kafka-manager](https://github.com/yahoo/kafka-manager)
+
+- 下载镜像
+
+```shell
+docker pull wurstmeister/zookeeper
+docker pull wurstmeister/kafka
+```
+
+- 基于 `docker network` 创建虚拟局域网
+
+见上文 `docker network`
+
+- 启动容器
+
+```shell
+# 启动 zookeeper ， 并链入 zookeeper-network 网络 ， 指定容器的ip地址为 192.168.100.110
+docker run -itd \
+--name zk \
+--network=zookeeper-network \
+--ip 192.168.100.110 \
+-p 2181:2181 \
+wurstmeister/zookeeper
+
+# 启动 kafka ， 并链入 zookeeper-network 网络 ， 指定容器的ip地址为 192.168.100.121
+# 使用 zk:2181 或 192.168.100.110:2181 均可链接到zookeeper
+docker run -d \
+--name kafka \
+--network=zookeeper-network \
+--ip 192.168.100.121 \
+--link zk:zk \
+-p 9092:9092 \
+-e KAFKA_BROKER_ID=0 \
+-e KAFKA_ZOOKEEPER_CONNECT=192.168.100.110:2181 \
+-e KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://192.168.0.125:9092 \
+-e KAFKA_LISTENERS=PLAINTEXT://0.0.0.0:9092 \
+-t wurstmeister/kafka
+```
+
+- 测试发送消息
+
+```shell
+# 进入容器
+docker exec -it kafka bash
+
+# 进入 kafka_home
+echo $KAFKA_HOME
+cd /opt/kafka
+
+# 创建 topic
+/opt/kafka/bin/kafka-topics.sh --create --zookeeper 192.168.100.110:2181 --replication-factor 1 --partitions 1 --topic test
+
+# 查看当前的 topic列表
+/opt/kafka/bin/kafka-topics.sh --list --zookeeper 192.168.100.110:2181
+
+# 运行一个生产者，指定创建的 topic
+/opt/kafka/bin/kafka-console-producer.sh --broker-list 192.168.100.121:9092 --topic test
+
+# 运行一个消费者，指定同样 topic
+/opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server 192.168.100.121:9092 --topic test --from-beginning
+```
+
+- 删除topic
+
+```shell
+# 进入 kafka 容器
+docket exec -it kafka bash
+# 软删除 topic
+/opt/kafka/bin/kafka-topics.sh --delete --zookeeper 192.168.100.110:2181 --topic test
+# 查看数据目录地址，在 server.properties 中找 log.dirs 地址
+vi /opt/kafka/config/server.properties
+# 删除上一步路径的目录内容
+rm -rf /kafka/kafka-logs-45d81ee7f812/test-0
+# 此时已经删除对应数据
+
+# 进入 zookeeper 容器
+docker exec -it zk bash
+# 连接到zk服务器
+bin/zkCli.sh -server 192.168.100.110:2181
+# 查看所有 topic
+ls /brokers/topics
+# 删除对应 topic
+rmr /brokers/topics/test
+# 此时已删除zk中对应topic数据
+```
+
+#### 7.1.4. `docker mysql`
 
 - 准备`mysql`的安装目录，此处使用 `~/code/Tools/mysql` 作为示例
-  - `data`目录将映射为`mysql`容器配置的数据文件存放路径
-  - `logs`目录将映射为`mysql`容器的日志目录
-  - `conf`目录里的配置文件将映射为`mysql`容器的配置文件
+  - `data`目录将映射为`mysql`实例配置的数据文件存放路径
+  - `logs`目录将映射为`mysql`实例的日志目录
+  - `conf`目录里的配置文件将映射为`mysql`实例的配置文件
 
 ```bash
 cd ~/code/Tools/mysql
@@ -703,17 +842,17 @@ mkdir data logs conf
 docker search mysql
 # 下载mysql镜像
 docker pull mysql
-# 创建容器并运行实例
+# 创建并运行实例
 docker run -p 3306:3306 --name mysql -v ~/code/Tools/mysql/conf:/etc/mysql/conf.d  -v ~/code/Tools/mysql/logs:/logs -v ~/code/Tools/mysql/data:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=root -d mysql 
 # 拆解说明
 docker run
- -p 3306:3306                                           # 映射容器内3306端口到本地环境
- --name mysql                                           # 启动容器的名字
+ -p 3306:3306                                           # 映射实例内3306端口到本地环境
+ --name mysql                                           # 启动实例的名字
  -e MYSQL_ROOT_PASSWORD=root                            # mysql管理员账号密码
  -d mysql                                               # 使用的image
- -v ~/code/Tools/mysql/conf:/etc/mysql/conf.d           # 映射配置文件，将主机当前目录下的 conf 挂载到容器的 /etc/mysql/my.cnf
- -v ~/code/Tools/mysql/logs:/logs                       # 映射日志目录，将主机当前目录下的 logs 挂载到容器的 /logs
- -v ~/code/Tools/mysql/data:/var/lib/mysql              # 映射数据文件，将主机当前目录下的 data 挂载到容器的 /var/lib/mysql
+ -v ~/code/Tools/mysql/conf:/etc/mysql/conf.d           # 映射配置文件，将主机当前目录下的 conf 挂载到实例的 /etc/mysql/my.cnf
+ -v ~/code/Tools/mysql/logs:/logs                       # 映射日志目录，将主机当前目录下的 logs 挂载到实例的 /logs
+ -v ~/code/Tools/mysql/data:/var/lib/mysql              # 映射数据文件，将主机当前目录下的 data 挂载到实例的 /var/lib/mysql
 ```
 
 - 登录mysql更新配置
@@ -731,6 +870,81 @@ mysql> SELECT host,user,plugin,authentication_string FROM mysql.user;
 # 修改远程访问权限和密码
 mysql> ALTER USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY 'root';
 mysql> FLUSH PRIVILEGES;
+```
+
+#### 7.1.5. `docker mongo`
+
+> [MongoDB 的 Docker 常用命令](https://www.jianshu.com/p/6fdb2bcb4b43)
+>
+> [Docker下，实战mongodb副本集（Replication）](https://blog.csdn.net/boling_cavalry/article/details/78173636)
+
+```bash
+# 下载镜像
+docker pull mongo
+
+# 创建并运行单节点实例
+docker run -p 27017:27017 -v ~/code/Tools/mongo/data:/data/db --name mongodb -d mongo
+```
+
+- 基于`docker network`创建局域网
+
+```bash
+# 使用 overlay 的驱动，在网段 192.168.101.100/25 上创建网关为 192.168.101.100 、IP范围为 192.168.101.100/24 的子网，且可以连接到此网络
+# 可使用的IP数量为 2^(32-25)=128
+docker network create -d overlay \
+--subnet=192.168.101.0/25 \
+--gateway=192.168.101.100 \
+--ip-range=192.168.101.0/24 \
+--attachable \
+mongo-network
+# 查看网络详情
+docker network inspect mongo-network
+```
+
+- 创建并部署集群实例
+
+```bash
+# 创建主节点，并加入mongo-network网络，指定ip；并将mongo监听绑定到ip上
+docker run --name m0 -p 27017:27017 \
+--network=mongo-network \
+--ip 192.168.101.110 \
+-v ~/code/Tools/mongo/data:/data/db \
+-d mongo /bin/bash -c 'mongod --replSet replset0 --bind_ip localhost,192.168.101.110'
+
+# 创建复制节点，并加入mongo-network网络，指定ip；并将mongo监听绑定到ip上;指定不同端口
+docker run --name m1 -p 27018:27018 \
+--network=mongo-network \
+--ip 192.168.101.111 \
+-v ~/code/Tools/mongo/data-replset0:/data/db \
+-d mongo /bin/bash -c 'mongod --replSet replset0 --bind_ip localhost,192.168.101.111 --port 27018'
+
+# 查看节点ip
+docker exec m0 cat /etc/hosts
+docker exec m1 cat /etc/hosts
+# 获取到节点ip为 192.168.101.110，192.168.101.111
+# 配置集群
+docker exec -it m0 bash
+# 执行命令进行mongo控制台
+mongo
+# 使用admin数据库
+use admin
+# 添加配置
+config = { _id:"replset0", members:[{_id:0,host:"192.168.101.110:27017"},{_id:1,host:"192.168.101.111:27018"}]}
+rs.initiate(config)
+# 返回如下结果
+{
+  "ok" : 1,
+  "operationTime" : Timestamp(1556158794, 1),
+  "$clusterTime" : {
+    "clusterTime" : Timestamp(1556158794, 1),
+    "signature" : {
+      "hash" : BinData(0,"AAAAAAAAAAAAAAAAAAAAAAAAAAA="),
+      "keyId" : NumberLong(0)
+    }
+  }
+}
+# 查看状态
+rs.status()
 ```
 
 ### 7.2. 单元测试
