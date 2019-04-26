@@ -151,6 +151,7 @@
       - [9.4.2.1. `Schema`](#9421-schema)
       - [9.4.2.2. `find`](#9422-find)
       - [9.4.2.3. `Aggregate`](#9423-aggregate)
+    - [9.4.3. `MongoDB-to-ElasticSearch`](#943-mongodb-to-elasticsearch)
   - [9.5. ElasticSearch](#95-elasticsearch)
   - [9.6. `Spark`](#96-spark)
   - [9.7. `Hadoop`](#97-hadoop)
@@ -889,16 +890,15 @@ docker run -p 27017:27017 -v ~/code/Tools/mongo/data:/data/db --name mongodb -d 
 - 基于`docker network`创建局域网
 
 ```bash
-# 使用 overlay 的驱动，在网段 192.168.101.100/25 上创建网关为 192.168.101.100 、IP范围为 192.168.101.100/24 的子网，且可以连接到此网络
-# 可使用的IP数量为 2^(32-25)=128
-docker network create -d overlay \
---subnet=192.168.101.0/25 \
---gateway=192.168.101.100 \
---ip-range=192.168.101.0/24 \
---attachable \
-mongo-network
+# 创建桥接网络，在网段 172.28.0.0/16 上创建网关为 172.28.5.254 、IP范围为 172.28.5.0/24 的桥接网络
+docker network create \
+  --driver=bridge \
+  --subnet=172.28.0.0/16 \
+  --ip-range=172.28.5.0/24 \
+  --gateway=172.28.5.254 \
+  br0
 # 查看网络详情
-docker network inspect mongo-network
+docker network inspect br0
 ```
 
 - 创建并部署集群实例
@@ -906,30 +906,29 @@ docker network inspect mongo-network
 ```bash
 # 创建主节点，并加入mongo-network网络，指定ip；并将mongo监听绑定到ip上
 docker run --name m0 -p 27017:27017 \
---network=mongo-network \
---ip 192.168.101.110 \
--v ~/code/Tools/mongo/data:/data/db \
--d mongo /bin/bash -c 'mongod --replSet replset0 --bind_ip localhost,192.168.101.110'
+--network br0 \
+--ip 172.28.5.100 \
+-v ~/code/Tools/mongo/data0:/data/db \
+-d mongo /bin/bash -c 'mongod --replSet replset0 --bind_ip_all'
 
 # 创建复制节点，并加入mongo-network网络，指定ip；并将mongo监听绑定到ip上;指定不同端口
 docker run --name m1 -p 27018:27018 \
---network=mongo-network \
---ip 192.168.101.111 \
--v ~/code/Tools/mongo/data-replset0:/data/db \
--d mongo /bin/bash -c 'mongod --replSet replset0 --bind_ip localhost,192.168.101.111 --port 27018'
+--network br0 \
+--ip 172.28.5.101 \
+-v ~/code/Tools/mongo/data1:/data/db \
+-d mongo /bin/bash -c 'mongod --replSet replset0 --bind_ip_all --port 27018'
 
 # 查看节点ip
 docker exec m0 cat /etc/hosts
 docker exec m1 cat /etc/hosts
-# 获取到节点ip为 192.168.101.110，192.168.101.111
 # 配置集群
 docker exec -it m0 bash
 # 执行命令进行mongo控制台
-mongo
+mongo 172.28.5.100:27017
 # 使用admin数据库
 use admin
 # 添加配置
-config = { _id:"replset0", members:[{_id:0,host:"192.168.101.110:27017"},{_id:1,host:"192.168.101.111:27018"}]}
+config = { _id:"replset0", members:[{_id:0,host:"172.28.5.100:27017"},{_id:1,host:"172.28.5.101:27018"}]}
 rs.initiate(config)
 # 返回如下结果
 {
@@ -945,7 +944,15 @@ rs.initiate(config)
 }
 # 查看状态
 rs.status()
+# 进入副本节点
+docker exec -it m1 mongo 172.28.5.101:27018
+# 允许副本节点进行读操作
+db.getMongo().setSlaveOk()
 ```
+
+- 外部访问
+
+本地，非`docker`环境可使用 `mongodb://localhost:27017` 访问主节点，使用 `mongodb://localhost:27018` 访问复制节点
 
 ### 7.2. 单元测试
 
@@ -1328,6 +1335,48 @@ const { ObjectId } = mongoose.Types;
 // type:string - id
 Model.aggregate([{ $match: { _id: new Object(id) } }]);
 ```
+
+#### 9.4.3. `MongoDB-to-ElasticSearch`
+
+`MongoDB` 数据同步到 `ElasticSearch` 的方式
+
+> **参考** [5 ways to synchronize data from MongoDb to ElasticSearch](https://www.linkedin.com/pulse/5-way-sync-data-from-mongodb-es-kai-hao)
+
+| 技术                            | 覆盖版本 | 维护情况             | 实现及使用方式            | 设计模式 | 同步方式  | 补偿机制         | 存在问题                                                  |
+| ------------------------------- | -------- | -------------------- | ------------------------- | -------- | --------- | ---------------- | --------------------------------------------------------- |
+| [Mongoosastic][]                | x.x      | 2018-10-16,800stars  | Node Module » Hook + HTTP | 高耦合   | Hook增量  | -                | Model.remove 和 Model.update 数据未同步                   |
+| [transporter][]                 | 5.x      | 2018-05-14,1000stars | Go CLI Tool               | 低耦合   | 单次同步  | -                | 仅能执行一次，无法自动完成同步                            |
+| [elasticsearch-river-mongodb][] | 1.x      | 2016-03-22           | Java，ES plugin           | 低耦合   | 增量      | -                | 官方已关闭river方式                                       |
+| [Jdbc input plugin][]           | x.x      | 官方组件             | Logstash input filter     | 低耦合   | 增量+全量 | 追加定时全量     | 需要JDBC驱动程序支持，而`mongo没有支持良好的JDBC驱动程序` |
+| [mongo-connector][]             | 5.x      | 2018-12-06,1500stars | Python CLI Tool  » OpLog  | 低耦合   | -         | -                | 基于OpLog                                                 |
+| 基于 [mongo-oplog][] 自研       | x.x      | 2018-09-17,400stars  | Node Module » Hook + HTTP | 自定义   | Hook增量  | 自研追加定时全量 | 基于OpLog，开发成本                                       |
+| 基于 Mongoose 自研              | x.x      | -                    | Node service              | 自定义   | 增量轮询  | 自研追加定时全量 | 不利于Mongo高并发，占用mongo链接                          |
+| 基于 redis/MQ/Kafka             | x.x      | -                    | Node service              | 低耦合   | 数据流    | 自研追加定时全量 | 改造成本大，需要在前置业务端拆解功能                      |
+
+- `Mongoosastic` 数据同步说明
+
+```doc
+Auto indexing
+Mongoosastic try to auto index documents in favor of mongoose's middleware feature.
+
+Mongoosastic will auto index when document.save/Model.findOneAndUpdate/Model.insertMany/document.remove/Model.findOneAndRemove, but not include Model.remove/Model.update.
+
+And you should have new: true options when findOneAndUpdate so that mongoosastic can get new values in post hook.
+```
+
+- `Oplog` 方式说明
+
+因 `Oplog` 在一定程序上侵入 `DB` （运维）边界和权限。
+但此工具编写的目的是为了同步数据，亦是运维内部的一部分任务。
+给每个 database 指定 user 权限，确保单点工具操作拥有对应权限的数据进行同步。
+
+<!-- 引用 -->
+[mongoosastic]: https://github.com/mongoosastic/mongoosastic
+[transporter]: https://github.com/compose/transporter
+[elasticsearch-river-mongodb]: https://github.com/richardwilly98/elasticsearch-river-mongodb
+[Jdbc input plugin]: https://www.elastic.co/guide/en/logstash/current/plugins-inputs-jdbc.html
+[mongo-connector]: https://github.com/yougov/mongo-connector
+[mongo-oplog]: https://github.com/cayasso/mongo-oplog
 
 ### 9.5. ElasticSearch
 
